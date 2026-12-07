@@ -436,9 +436,8 @@ document.addEventListener("click", (e) => {
   if (chip) { $("#ask-input").value = chip.textContent; return ask(chip.textContent); }
   const open = e.target.closest("#open-review");
   if (open) {
-    state.filter = "pending_review";
+    setFilter("pending_review");
     state.selected = open.dataset.id;
-    document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "pending_review"));
     show("review");
   }
 });
@@ -448,6 +447,11 @@ $("#ask-form").addEventListener("submit", (e) => {
   const q = $("#ask-input").value.trim();
   if (q.length >= 8) ask(q);
 });
+
+function setFilter(value) {
+  state.filter = value;
+  document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === value));
+}
 
 async function init() {
   renderExamples();
@@ -462,6 +466,8 @@ async function init() {
       $("#conn").innerHTML = `<span class="dot" style="background:var(--critical)"></span>API unreachable`;
     }
   }
+  // nothing waiting for review: open on the full history instead of an empty queue
+  if (!(await api.runs("pending_review")).length) setFilter("all");
   show(location.hash.slice(1) || "review");
   // live refresh, paused while the engineer is typing
   setInterval(() => {
