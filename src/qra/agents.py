@@ -63,12 +63,19 @@ def format_passages(passages):
     return "\n\n".join(f"[{p['source_file']} p.{p['page']}]\n{p['text']}" for p in passages)
 
 
-IDENTIFIER = re.compile(r"\b\d{4}-\d{4}(?:R\d)?\b|\b\d{1,2} [A-Z][a-z]+ \d{4}\b|\b\d[\d,.]*\b")
+IDENTIFIER = re.compile(r"\b\d{4}-\d{4}(?:R\d)?\b|\b\d{1,2} [A-Z][a-z]{2} \d{4}\b|\b\d[\d,.]*\b")
+
+
+DATE = re.compile(
+    r"\b0?(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{4})\b"
+)
 
 
 def normalize(text):
     # the generator writes non-breaking hyphens and spaces, the PDFs plain ones
-    return re.sub(r"[‐-―]", "-", text).replace(" ", " ").replace(" ", " ")
+    text = re.sub(r"[‐-―]", "-", text).replace(" ", " ").replace(" ", " ")
+    # "06 March 2026" and "6 Mar 2026" are the same date: compare one form
+    return DATE.sub(r"\1 \2 \3", text)
 
 
 def unsupported_identifiers(draft, passages):

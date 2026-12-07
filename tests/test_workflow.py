@@ -62,7 +62,13 @@ def test_verifier_accepts_supported_identifiers_with_generator_hyphens():
 
 
 def test_verifier_flags_a_date_that_is_not_in_the_sources():
-    assert unsupported_identifiers(WRONG, PASSAGES) == ["26 February 2024"]
+    assert unsupported_identifiers(WRONG, PASSAGES) == ["26 Feb 2024"]
+
+
+def test_same_date_written_differently_is_not_flagged():
+    source = [dict(PASSAGES[0], text="SB original issue dated 06 March 2026.")]
+    assert unsupported_identifiers("Issued 06 Mar 2026 and 6 March 2026.", source) == []
+    assert unsupported_identifiers("Issued 07 Mar 2026.", source) == ["7 Mar 2026"]
 
 
 # R1: a citation must point to a passage the agent was actually given
@@ -112,7 +118,7 @@ def test_flags_are_shown_and_the_correction_is_saved_as_eval_case(make_client, t
     client = make_client(draft=WRONG, verdict=verdict)
 
     run = ask(client)
-    assert "Not in sources: 26 February 2024" in run["flags"]
+    assert "Not in sources: 26 Feb 2024" in run["flags"]
     assert "Citation to a passage not retrieved: easa_ad_a320.pdf p.4" in run["flags"]
     assert "Unsupported claim: effective 26 Feb" in run["flags"]
 
