@@ -251,13 +251,29 @@ async function decide(decision) {
   const body = { decision, answer: $("#edit-answer").value.trim() || null, comment: $("#comment").value.trim() };
   try {
     state.busy = true;
+    // move to the next question in the list, not back to the top
+    const index = state.runs.findIndex((r) => r.run_id === run.run_id);
     await api.review(run.run_id, body);
-    await loadQueue(false);
+    const next = state.filter === "all" ? run.run_id
+      : (state.runs[index + 1] || state.runs[index - 1])?.run_id ?? null;
+    state.selected = next;
+    await loadQueue(true);
+    toast(`${STATUS_LABEL[body.decision]}: ${run.question}`);
   } catch (err) {
     $("#decision-error").textContent = err.message;
   } finally {
     state.busy = false;
   }
+}
+
+function toast(text) {
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.setAttribute("role", "status");
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.classList.add("hide"), 3200);
+  setTimeout(() => el.remove(), 3700);
 }
 
 // ---------- ask view ----------

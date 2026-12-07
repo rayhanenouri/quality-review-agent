@@ -178,3 +178,8 @@ tr:hover td { background: var(--surface-2); }
   .queue { position: static; }
   .pipeline { grid-template-columns: 1fr 1fr; }
 }
+
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text-primary); color: var(--surface-1);
+  padding: 10px 18px; border-radius: 10px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.18); max-width: 80vw;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s; z-index: 20; }
+.toast.hide { opacity: 0; }
