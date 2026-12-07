@@ -20,3 +20,6 @@ up:
 
 down:
 	docker compose down
+
+eval-verifier:
+	$(PY) eval_verifier.py

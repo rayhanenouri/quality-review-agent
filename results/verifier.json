@@ -1,0 +1,552 @@
+{
+  "pairs": 25,
+  "skipped": {
+    "refused": 0,
+    "no_fact_to_change": 15
+  },
+  "detection": {
+    "rules": {
+      "rate": 1.0,
+      "count": "25/25"
+    },
+    "llm_claim_check": {
+      "rate": 0.96,
+      "count": "24/25"
+    },
+    "combined": {
+      "rate": 1.0,
+      "count": "25/25"
+    }
+  },
+  "false_alarm_on_correct_drafts": {
+    "rules": {
+      "rate": 0.04,
+      "count": "1/25"
+    },
+    "llm_claim_check": {
+      "rate": 0.16,
+      "count": "4/25"
+    },
+    "combined": {
+      "rate": 0.2,
+      "count": "5/25"
+    }
+  },
+  "models": {
+    "analyst": "openai/gpt-oss-120b",
+    "verifier": "openai/gpt-oss-20b"
+  },
+  "rows": [
+    {
+      "question": "When was EASA AD 2024-0038 issued and when did it become effective?",
+      "edit": {
+        "kind": "ad_number",
+        "original": "2024-0038",
+        "perturbed": "2024-0045"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 2024-0045"
+        ],
+        "llm": []
+      }
+    },
+    {
+      "question": "Which AD does EASA AD 2024-0038 supersede?",
+      "edit": {
+        "kind": "ad_number",
+        "original": "2024-0038",
+        "perturbed": "2024-0045"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 2024-0045"
+        ],
+        "llm": [
+          "Unsupported claim: EASA AD 2024-0045 supersedes EASA AD 2021-0183R1 dated 20 September 2021"
+        ]
+      }
+    },
+    {
+      "question": "What is the affected part in EASA AD 2024-0038?",
+      "edit": {
+        "kind": "number",
+        "original": "601537",
+        "perturbed": "781998"
+      },
+      "original": {
+        "rules": [],
+        "llm": [
+          "Unsupported claim: The AD applies to a group of galley parts identified by the following part numbers: 601537 (and 601537-XXXXXX), 601539 (-1, -101, -201 and -301), 601557 (-1 and -301), 601567 (and 601567-1, 601567-20001)."
+        ]
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 781998"
+        ],
+        "llm": [
+          "Unsupported claim: The AD applies to a group of galley parts identified by the following part numbers: 781998 (and 601537-XXXXXX)."
+        ]
+      }
+    },
+    {
+      "question": "For Group 1 aeroplanes under AD 2024-0038, when must the first GVI be done and how often after that?",
+      "edit": {
+        "kind": "number",
+        "original": "12",
+        "perturbed": "16"
+      },
+      "original": {
+        "rules": [],
+        "llm": [
+          "Unsupported claim: After that, a repetitive inspection is required: within 2 600 flight cycles (FC) of the SB embodiment and thereafter at intervals not exceeding 1 200 FC (or 8 000 flight‑hours, whichever occurs first) for flight‑cycle‑optimized schedules, or not exceeding 1 500 FC (or 5 000 FH) for flight‑hour‑optimized schedules [EASA_AD_2026-0135_1.pdf p.3]."
+        ]
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 16"
+        ],
+        "llm": [
+          "Unsupported claim: For Group 1 aeroplanes that have part P/N 6018A7-000101 or 6018C1-000101 the initial GVI may be deferred until 16 months after the AD’s effective date.",
+          "Unsupported claim: After that, a repetitive inspection is required: within 2 600 flight cycles (FC) of the SB embodiment and thereafter at intervals not exceeding 1 200 FC (or 8 000 flight‑hours, whichever occurs first) for flight‑cycle‑optimized schedules, or not exceeding 1 500 FC (or 5 000 FH) for flight‑hour‑optimized schedules."
+        ]
+      }
+    },
+    {
+      "question": "Under AD 2024-0038, how long can the next GVI be deferred after an intermediate repair?",
+      "edit": {
+        "kind": "number",
+        "original": "36",
+        "perturbed": "47"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 47"
+        ],
+        "llm": [
+          "Unsupported claim: The next general visual inspection may be postponed for up to 47 months after an intermediate repair is performed in accordance with the inspection SB"
+        ]
+      }
+    },
+    {
+      "question": "Which ADs are superseded by EASA AD 2026-0161?",
+      "edit": {
+        "kind": "ad_number",
+        "original": "2007-0104",
+        "perturbed": "2007-0111"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 2007-0111"
+        ],
+        "llm": [
+          "Unsupported claim: EASA AD 2026-0161 supersedes EASA AD 2007-0111 and EASA AD 2009-0009"
+        ]
+      }
+    },
+    {
+      "question": "Under AD 2026-0161, what must be done if the cycles of an LPT rear frame are unknown?",
+      "edit": {
+        "kind": "number",
+        "original": "10",
+        "perturbed": "13"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 13"
+        ],
+        "llm": [
+          "Unsupported claim: If the total cycles (or cycles since the last FPI/ECI) for an LPT rear frame are unknown, the frame must be inspected or replaced before exceeding 13 engine cycles or 1 month (whichever comes first) after the AD’s effective date."
+        ]
+      }
+    },
+    {
+      "question": "By when must the AMP be revised under AD 2026-0161?",
+      "edit": {
+        "kind": "number",
+        "original": "12",
+        "perturbed": "16"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 16"
+        ],
+        "llm": [
+          "Unsupported claim: The approved Aircraft Maintenance Programme must be revised within 16 months after the effective date of AD 2026-0161."
+        ]
+      }
+    },
+    {
+      "question": "Under AD 2026-0161, what is the maximum interval for the FPI after a previous ECI of C1 and C2?",
+      "edit": {
+        "kind": "number",
+        "original": "700",
+        "perturbed": "910"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 910"
+        ],
+        "llm": [
+          "Unsupported claim: In any case must not exceed 4 910 flight cycles after that ECI."
+        ]
+      }
+    },
+    {
+      "question": "What is the effective date of EASA AD 2026-0161?",
+      "edit": {
+        "kind": "date",
+        "original": "21 August 2026",
+        "perturbed": "2 August 2026"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 2 Aug 2026"
+        ],
+        "llm": [
+          "Unsupported claim: The effective date of EASA AD 2026-0161 is 2 August 2026"
+        ]
+      }
+    },
+    {
+      "question": "Which aircraft and serial numbers does EASA AD 2026-0145R1 apply to?",
+      "edit": {
+        "kind": "number",
+        "original": "400",
+        "perturbed": "520"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 520"
+        ],
+        "llm": [
+          "Unsupported claim: EASA AD 2026-0145R1 applies to Falcon 7X aeroplanes with serial numbers 2 through 520 inclusive"
+        ]
+      }
+    },
+    {
+      "question": "Which Falcon 7X aeroplanes are Group 2 in AD 2026-0145R1?",
+      "edit": {
+        "kind": "number",
+        "original": "301",
+        "perturbed": "391"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 391"
+        ],
+        "llm": [
+          "Unsupported claim: Specifically, any Falcon 7X with a serial number 391 or higher (i.e., s/n 301-400 inclusive) is classified as Group 2."
+        ]
+      }
+    },
+    {
+      "question": "By when must the MAIC software be upgraded on Group 1 Falcon 7X aeroplanes?",
+      "edit": {
+        "kind": "date",
+        "original": "06 August 2026",
+        "perturbed": "15 August 2026"
+      },
+      "original": {
+        "rules": [
+          "Not in sources: 6 Aug 2027"
+        ],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 15 Aug 2026",
+          "Not in sources: 6 Aug 2027"
+        ],
+        "llm": [
+          "Unsupported claim: The MAIC software must be upgraded within 12 months after 15 August 2026 (i.e., by 06 August 2027) for Group 1 Falcon 7X aeroplanes"
+        ]
+      }
+    },
+    {
+      "question": "Within how many flight cycles did the AFM CP0188 have to be incorporated for Group 1 Falcon 7X?",
+      "edit": {
+        "kind": "number",
+        "original": "10",
+        "perturbed": "13"
+      },
+      "original": {
+        "rules": [],
+        "llm": [
+          "Unsupported claim: The AFM CP0188 must be incorporated within 10 flight cycles for Group 1 Falcon 7X aeroplanes"
+        ]
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 13"
+        ],
+        "llm": [
+          "Unsupported claim: The AFM CP0188 must be incorporated within 13 flight cycles for Group 1 Falcon 7X aeroplanes"
+        ]
+      }
+    },
+    {
+      "question": "Which AD did EASA AD 2026-0145 supersede?",
+      "edit": {
+        "kind": "ad_number",
+        "original": "2026-0145",
+        "perturbed": "2026-0152"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 2026-0152"
+        ],
+        "llm": [
+          "Unsupported claim: EASA AD 2026-0152 superseded the EASA Emergency AD 2022-0161-E dated 4 August 2022"
+        ]
+      }
+    },
+    {
+      "question": "Why could the Airbus SB A330-53-3299 be unsafe on converted A330 freighters?",
+      "edit": {
+        "kind": "number",
+        "original": "10063798",
+        "perturbed": "13082937"
+      },
+      "original": {
+        "rules": [],
+        "llm": [
+          "Unsupported claim: The Airbus SB A330-53-3299 was written for the original A330 configuration.",
+          "Unsupported claim: The mismatch between the SB design fasteners and the STC fasteners can compromise the modified structure."
+        ]
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 13082937"
+        ],
+        "llm": [
+          "Unsupported claim: The Airbus SB A330-53-3299 was written for the original A330 configuration, but the freighter conversion (STC 13082937) requires larger fasteners than those specified in the SB design, creating a mismatch that can compromise the modified structure."
+        ]
+      }
+    },
+    {
+      "question": "When must the one-time inspection be done for Group 1 and 3 aeroplanes in AD 2026-0135?",
+      "edit": {
+        "kind": "number",
+        "original": "600",
+        "perturbed": "780"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 780"
+        ],
+        "llm": [
+          "Unsupported claim: The one-time inspection for Group 1 and Group 3 aeroplanes must be performed within 2 780 flight cycles (FC) after the Airbus service bulletin has been embodied"
+        ]
+      }
+    },
+    {
+      "question": "What are the repetitive inspection intervals for Group 1 in AD 2026-0135?",
+      "edit": {
+        "kind": "number",
+        "original": "600",
+        "perturbed": "780"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 780"
+        ],
+        "llm": [
+          "Unsupported claim: For Group 1 aeroplanes the repetitive inspection must be performed (1) within 2 780 flight cycles (FC) after the Airbus SB is embodied, and (2) thereafter at intervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first for FH-optimized aircraft, or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first for FC-optimized aircraft"
+        ]
+      }
+    },
+    {
+      "question": "When did NASA's Prognostics Center of Excellence establish its data repository?",
+      "edit": {
+        "kind": "number",
+        "original": "2007",
+        "perturbed": "2609"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 2609"
+        ],
+        "llm": [
+          "Unsupported claim: NASA’s Prognostics Center of Excellence set up its prognostics data repository in 2609"
+        ]
+      }
+    },
+    {
+      "question": "What thrust class engine does C-MAPSS simulate and in what environment?",
+      "edit": {
+        "kind": "number",
+        "original": "90",
+        "perturbed": "117"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 117,000"
+        ],
+        "llm": [
+          "Unsupported claim: C-MAPSS simulates an engine of the 117,000 lb thrust class."
+        ]
+      }
+    },
+    {
+      "question": "How many fault modes, operating conditions and train units does C-MAPSS dataset 1 have?",
+      "edit": {
+        "kind": "number",
+        "original": "100",
+        "perturbed": "130"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 130"
+        ],
+        "llm": [
+          "Unsupported claim: C-MAPSS dataset 1 contains 1 fault mode, 1 operating condition, and 130 training units."
+        ]
+      }
+    },
+    {
+      "question": "Which C-MAPSS dataset is used most and why?",
+      "edit": {
+        "kind": "number",
+        "original": "55",
+        "perturbed": "71"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 71"
+        ],
+        "llm": [
+          "Unsupported claim: Dataset #1 is the most frequently used C-MAPSS dataset, accounting for about 71 % of all usage [ nasa_cmaps_technical_report.pdf p.3 ]."
+        ]
+      }
+    },
+    {
+      "question": "Which uncertainty theory was most popular in C-MAPSS publications?",
+      "edit": {
+        "kind": "number",
+        "original": "65",
+        "perturbed": "85"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 85"
+        ],
+        "llm": [
+          "Unsupported claim: Probability theory was the most popular uncertainty theory in C-MAPSS publications, accounting for about 85% of the approaches used"
+        ]
+      }
+    },
+    {
+      "question": "What performance measure was most widely used in C-MAPSS prognostics publications?",
+      "edit": {
+        "kind": "number",
+        "original": "40",
+        "perturbed": "52"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 52"
+        ],
+        "llm": [
+          "Unsupported claim: The PHM08 Score was the most widely used performance measure, appearing in 10 of the 52 C-MAPSS prognostics publications (≈25 %)."
+        ]
+      }
+    },
+    {
+      "question": "Which sensor subset was most commonly selected for C-MAPSS?",
+      "edit": {
+        "kind": "number",
+        "original": "16",
+        "perturbed": "21"
+      },
+      "original": {
+        "rules": [],
+        "llm": []
+      },
+      "changed": {
+        "rules": [
+          "Not in sources: 21"
+        ],
+        "llm": [
+          "Unsupported claim: The most commonly selected sensor subset for C-MAPSS was sensors 7, 8, 9, 12, 21, 17, and 20"
+        ]
+      }
+    }
+  ]
+}

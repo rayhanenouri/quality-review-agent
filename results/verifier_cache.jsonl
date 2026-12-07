@@ -1,0 +1,90 @@
+{"key": "draft:0", "value": "EASA AD 2024‑0038 was issued on 5 February 2024 [easa_ad_a320.pdf p.1] and became effective on 19 February 2024 [easa_ad_a320.pdf p.1]."}
+{"key": "verify:original:0", "value": []}
+{"key": "verify:changed:0", "value": []}
+{"key": "draft:1", "value": "EASA AD 2024‑0038 supersedes EASA AD 2021‑0183R1 dated 20 September 2021【easa_ad_a320.pdf p.1】."}
+{"key": "verify:original:1", "value": []}
+{"key": "verify:changed:1", "value": ["Unsupported claim: EASA AD 2024-0045 supersedes EASA AD 2021-0183R1 dated 20 September 2021"]}
+{"key": "draft:2", "value": "The AD applies to a group of galley parts identified by the following part numbers: 601537 (and 601537‑XXXXXX), 601539 (‑1, ‑101, ‑201 and ‑301), 601557 (‑1 and ‑301), 601567 (and 601567‑1, 601567‑20001) [ easa_ad_a320.pdf p.6 ]."}
+{"key": "verify:original:2", "value": ["Unsupported claim: The AD applies to a group of galley parts identified by the following part numbers: 601537 (and 601537-XXXXXX), 601539 (-1, -101, -201 and -301), 601557 (-1 and -301), 601567 (and 601567-1, 601567-20001)."]}
+{"key": "verify:changed:2", "value": ["Unsupported claim: The AD applies to a group of galley parts identified by the following part numbers: 781998 (and 601537-XXXXXX)."]}
+{"key": "draft:3", "value": "Occurrences of damage were reported during galley inspections, specifically delamination of the work deck and corroded and cracked retainer blocks [easa_ad_a320.pdf p.2]."}
+{"key": "draft:4", "value": "If the condition is not detected and corrected, the galley may lose its ability to retain the trolley under emergency‑landing loads, causing the trolley to detach and potentially block an escape path during an emergency exit [easa_ad_a320.pdf p.2]."}
+{"key": "draft:5", "value": "The first General Visual Inspection (GVI) must be performed in accordance with the inspection service bulletin when the AD becomes effective, but for Group 1 aeroplanes that have part P/N 6018A7‑000101 or 6018C1‑000101 the initial GVI may be deferred until 12 months after the AD’s effective date [easa_ad_a320.pdf p.3]. After that, a repetitive inspection is required: within 2 600 flight cycles (FC) of the SB embodiment and thereafter at intervals not exceeding 1 200 FC (or 8 000 flight‑hours, whichever occurs first) for flight‑cycle‑optimized schedules, or not exceeding 1 500 FC (or 5 000 FH) for flight‑hour‑optimized schedules [EASA_AD_2026-0135_1.pdf p.3]."}
+{"key": "verify:original:5", "value": ["Unsupported claim: After that, a repetitive inspection is required: within 2 600 flight cycles (FC) of the SB embodiment and thereafter at intervals not exceeding 1 200 FC (or 8 000 flight‑hours, whichever occurs first) for flight‑cycle‑optimized schedules, or not exceeding 1 500 FC (or 5 000 FH) for flight‑hour‑optimized schedules [EASA_AD_2026-0135_1.pdf p.3]."]}
+{"key": "verify:changed:5", "value": ["Unsupported claim: For Group 1 aeroplanes that have part P/N 6018A7-000101 or 6018C1-000101 the initial GVI may be deferred until 16 months after the AD’s effective date.", "Unsupported claim: After that, a repetitive inspection is required: within 2 600 flight cycles (FC) of the SB embodiment and thereafter at intervals not exceeding 1 200 FC (or 8 000 flight‑hours, whichever occurs first) for flight‑cycle‑optimized schedules, or not exceeding 1 500 FC (or 5 000 FH) for flight‑hour‑optimized schedules."]}
+{"key": "draft:6", "value": "The next general visual inspection may be postponed for up to **36 months** after an intermediate repair is performed in accordance with the inspection SB [ e a s a _ a d _ a 3 2 0 . p d f p .4 ]."}
+{"key": "verify:original:6", "value": []}
+{"key": "verify:changed:6", "value": ["Unsupported claim: The next general visual inspection may be postponed for up to 47 months after an intermediate repair is performed in accordance with the inspection SB"]}
+{"key": "draft:7", "value": "Not found in the documents."}
+{"key": "draft:8", "value": "EASA AD 2026‑0161 covers all serial numbers of the CFM56‑7B family, specifically the variants CFM56‑7B20, CFM56‑7B22, CFM56‑7B22/B1, CFM56‑7B24, CFM56‑7B24/B1 and CFM56‑7B26 [ EASA_AD_2026-0161_2.pdf p.1 ]; it also applies to CFM56‑7B26/3B2, CFM56‑7B26/3B2F, CFM56‑7B27/3, CFM56‑7B27/3F, CFM56‑7B27/3B1, CFM56‑7B27/3B1F and CFM56‑7B27/3B3 [ EASA_AD_2026-0161_2.pdf p.1 ]."}
+{"key": "draft:9", "value": "The CFM56‑7B engines covered by AD 2026‑0161 are known to be installed on Boeing 737‑600, 737‑700, 737‑800, 737‑900 and 737‑900ER series aeroplanes (though they may also be on other types)【EASA_AD_2026-0161_2.pdf p.1】."}
+{"key": "draft:10", "value": "EASA AD 2026‑0161 supersedes EASA AD 2007‑0104 and EASA AD 2009‑0009【EASA_AD_2026-0161_2.pdf p.2】."}
+{"key": "verify:original:10", "value": []}
+{"key": "verify:changed:10", "value": ["Unsupported claim: EASA AD 2026-0161 supersedes EASA AD 2007-0111 and EASA AD 2009-0009"]}
+{"key": "draft:11", "value": "The required inspection method for locations C1 and C2 of the LPT rear frame is now Fluorescent Penetrant Inspection (FPI) [ EASA_AD_2026-0161_2.pdf p.2 ]."}
+{"key": "draft:12", "value": "If the total cycles (or cycles since the last FPI/ECI) for an LPT rear frame are unknown, the frame must be inspected or replaced before exceeding 10 engine cycles or 1 month (whichever comes first) after the AD’s effective date, following the ALS instructions for the specific engine model and configuration [ file p.3 ]."}
+{"key": "verify:original:12", "value": []}
+{"key": "verify:changed:12", "value": ["Unsupported claim: If the total cycles (or cycles since the last FPI/ECI) for an LPT rear frame are unknown, the frame must be inspected or replaced before exceeding 13 engine cycles or 1 month (whichever comes first) after the AD’s effective date."]}
+{"key": "draft:13", "value": "The approved Aircraft Maintenance Programme must be revised **within 12 months after the effective date of AD 2026‑0161**【EASA_AD_2026-0161_2.pdf p.3】."}
+{"key": "verify:original:13", "value": []}
+{"key": "verify:changed:13", "value": ["Unsupported claim: The approved Aircraft Maintenance Programme must be revised within 16 months after the effective date of AD 2026-0161."]}
+{"key": "draft:14", "value": "The FPI inspection must be performed no later than the interval that was required for the prior ECI inspection, and in any case must not exceed **4 700 flight cycles** after that ECI. [ EASA_AD_2026-0161_2.pdf p.3 ]"}
+{"key": "verify:original:14", "value": []}
+{"key": "verify:changed:14", "value": ["Unsupported claim: In any case must not exceed 4 910 flight cycles after that ECI."]}
+{"key": "draft:15", "value": "The effective date of EASA AD 2026‑0161 is 21 August 2026【EASA_AD_2026-0161_2.pdf p.1】."}
+{"key": "verify:original:15", "value": []}
+{"key": "verify:changed:15", "value": ["Unsupported claim: The effective date of EASA AD 2026-0161 is 2 August 2026"]}
+{"key": "draft:16", "value": "EASA AD 2026‑0145R1 applies to Falcon 7X aeroplanes with serial numbers 2 through 400 inclusive【EASA_AD_2026-0145R1_1.pdf p.1】."}
+{"key": "verify:original:16", "value": []}
+{"key": "verify:changed:16", "value": ["Unsupported claim: EASA AD 2026-0145R1 applies to Falcon 7X aeroplanes with serial numbers 2 through 520 inclusive"]}
+{"key": "draft:17", "value": "The AD was issued because a condition existed that could reduce the aircraft’s lift margin during approach and landing, potentially resulting in reduced control of the aeroplane [ EASA_AD_2026-0145R1_1.pdf p.2 ]."}
+{"key": "draft:18", "value": "Group 2 aeroplanes are those that have the Dassault mod M2138 installed; specifically, any Falcon 7X with a serial number 301 or higher (i.e., s/n 301‑400 inclusive) is classified as Group 2 [ file p.2 ]."}
+{"key": "verify:original:18", "value": []}
+{"key": "verify:changed:18", "value": ["Unsupported claim: Specifically, any Falcon 7X with a serial number 391 or higher (i.e., s/n 301-400 inclusive) is classified as Group 2."]}
+{"key": "draft:19", "value": "The MAIC software must be upgraded **within 12 months after 06 August 2026** (i.e., by 06 August 2027) for Group 1 Falcon 7X aeroplanes【EASA_AD_2026-0145R1_1.pdf p.3】."}
+{"key": "verify:original:19", "value": []}
+{"key": "verify:changed:19", "value": ["Unsupported claim: The MAIC software must be upgraded within 12 months after 15 August 2026 (i.e., by 06 August 2027) for Group 1 Falcon 7X aeroplanes"]}
+{"key": "draft:20", "value": "The AFM CP0188 must be incorporated within 10 flight cycles for Group 1 Falcon 7X aeroplanes【EASA_AD_2026-0145R1_1.pdf p.2】."}
+{"key": "verify:original:20", "value": ["Unsupported claim: The AFM CP0188 must be incorporated within 10 flight cycles for Group 1 Falcon 7X aeroplanes"]}
+{"key": "verify:changed:20", "value": ["Unsupported claim: The AFM CP0188 must be incorporated within 13 flight cycles for Group 1 Falcon 7X aeroplanes"]}
+{"key": "draft:21", "value": "Before upgrading the MAIC software, a Falcon 7X aeroplane that does not have the M1638 modification must first be modified in accordance with Dassault Service Bulletin 7X‑436 Rev. 1 [ EASA_AD_2026-0145R1_1.pdf p.3 ]. This preliminary modification satisfies the concurrent requirement preceding the MAIC software upgrade required by paragraph (3) of the AD [ EASA_AD_2026-0145R1_1.pdf p.3 ]."}
+{"key": "draft:22", "value": "EASA AD 2026‑0145 superseded the EASA Emergency AD 2022‑0161‑E dated 4 August 2022【EASA_AD_2026-0145R1_1.pdf p.1】."}
+{"key": "verify:original:22", "value": []}
+{"key": "verify:changed:22", "value": ["Unsupported claim: EASA AD 2026-0152 superseded the EASA Emergency AD 2022-0161-E dated 4 August 2022"]}
+{"key": "draft:23", "value": "MAIC stands for **Maintenance and Avionics Interface Computers**【EASA_AD_2026-0145R1_1.pdf p.2】."}
+{"key": "draft:24", "value": "EASA AD 2026‑0135 authorises a modification for Group 4 aeroplanes that must be performed “in accordance with the instructions of the Airbus SB … concurrently … with the instructions of the modification SB”【EASA_AD_2026-0135_1.pdf p.2】."}
+{"key": "draft:25", "value": "The Airbus SB A330‑53‑3299 was written for the original A330 configuration, but the freighter conversion (STC 10063798) requires larger fasteners than those specified in the SB design, creating a mismatch that can compromise the modified structure [EASA_AD_2026-0135_1.pdf p.2]. If the condition addressed by the SB is not detected and corrected, the structural integrity of the STC‑modified area could be degraded, potentially leading to rapid depressurisation and injury to occupants [EASA_AD_2026-0135_1.pdf p.2]."}
+{"key": "verify:original:25", "value": ["Unsupported claim: The Airbus SB A330-53-3299 was written for the original A330 configuration.", "Unsupported claim: The mismatch between the SB design fasteners and the STC fasteners can compromise the modified structure."]}
+{"key": "verify:changed:25", "value": ["Unsupported claim: The Airbus SB A330-53-3299 was written for the original A330 configuration, but the freighter conversion (STC 13082937) requires larger fasteners than those specified in the SB design, creating a mismatch that can compromise the modified structure."]}
+{"key": "draft:26", "value": "The unsafe condition could compromise the structural integrity of the STC‑affected area, potentially causing rapid depressurisation and injury to the aircraft’s occupants【EASA_AD_2026-0135_1.pdf p.2】."}
+{"key": "draft:27", "value": "Group 4 aeroplanes are those that do **not** have the Airbus service bulletin (SB) embodied in the aircraft [ EASA_AD_2026-0135_1.pdf p.2 ]."}
+{"key": "draft:28", "value": "The one‑time inspection for Group 1 and Group 3 aeroplanes must be performed **within 2 600 flight cycles (FC) after the Airbus service bulletin has been embodied**【EASA_AD_2026-0135_1.pdf p.3】."}
+{"key": "verify:original:28", "value": []}
+{"key": "verify:changed:28", "value": ["Unsupported claim: The one-time inspection for Group 1 and Group 3 aeroplanes must be performed within 2 780 flight cycles (FC) after the Airbus service bulletin has been embodied"]}
+{"key": "draft:29", "value": "For Group 1 aeroplanes the repetitive inspection must be performed (1) within 2 600 flight cycles (FC) after the Airbus SB is embodied, and (2) thereafter at intervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first for FH‑optimized aircraft, **or** at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first for FC‑optimized aircraft [​EASA_AD_2026-0135_1.pdf p.3]."}
+{"key": "verify:original:29", "value": []}
+{"key": "verify:changed:29", "value": ["Unsupported claim: For Group 1 aeroplanes the repetitive inspection must be performed (1) within 2 780 flight cycles (FC) after the Airbus SB is embodied, and (2) thereafter at intervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first for FH-optimized aircraft, or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first for FC-optimized aircraft"]}
+{"key": "draft:30", "value": "The terminating action for the repetitive inspections required by AD 2026‑0135 is the application of the modification service bulletin (SB) issued by EFW; installing this modification ends the need for the repetitive structural inspection [ EASA_AD_2026-0135_1.pdf p.2 ]. For Group 1 aeroplanes, performing the modification in accordance with the modification SB is expressly defined as the terminating action for the repetitive inspection [ EASA_AD_2026-0135_1.pdf p.3 ]."}
+{"key": "draft:31", "value": "Not found in the documents."}
+{"key": "draft:32", "value": "NASA’s Prognostics Center of Excellence set up its prognostics data repository in 2007 [ nasa_cmaps_technical_report.pdf p.1 ]."}
+{"key": "verify:original:32", "value": []}
+{"key": "verify:changed:32", "value": ["Unsupported claim: NASA’s Prognostics Center of Excellence set up its prognostics data repository in 2609"]}
+{"key": "draft:33", "value": "C‑MAPSS simulates an engine of the 90,000 lb thrust class and the tool is coded in the MATLAB‑Simulink environment [ file p.2 ]."}
+{"key": "verify:original:33", "value": []}
+{"key": "verify:changed:33", "value": ["Unsupported claim: C-MAPSS simulates an engine of the 117,000 lb thrust class."]}
+{"key": "draft:34", "value": "C‑MAPSS dataset 1 contains 1 fault mode, 1 operating condition, and 100 training units [ file p.3 ]."}
+{"key": "verify:original:34", "value": []}
+{"key": "verify:changed:34", "value": ["Unsupported claim: C-MAPSS dataset 1 contains 1 fault mode, 1 operating condition, and 130 training units."]}
+{"key": "draft:35", "value": "The survey considered **forty unique publications** for review and analysis [ nasa_cmaps_technical_report.pdf p.3 ]."}
+{"key": "draft:36", "value": "Dataset #1 is the most frequently used C‑MAPSS dataset, accounting for about 55 % of all usage [ nasa_cmaps_technical_report.pdf p.3 ]. It is preferred because the C‑MAPSS collections have been employed in more than 70 publications for developing data‑driven prognostic algorithms, making them a well‑established benchmark for machine‑learning and pattern‑recognition research [ nasa_cmaps_technical_report.pdf p.1 ]. This extensive adoption reflects the datasets’ suitability for key preprocessing steps, fault‑mode assessment, and health‑status estimation, which together drive their popularity [ nasa_cmaps_technical_report.pdf p.1 ]."}
+{"key": "verify:original:36", "value": []}
+{"key": "verify:changed:36", "value": ["Unsupported claim: Dataset #1 is the most frequently used C-MAPSS dataset, accounting for about 71 % of all usage [ nasa_cmaps_technical_report.pdf p.3 ]."]}
+{"key": "draft:37", "value": "Probability theory was the most popular uncertainty theory in C‑MAPSS publications, accounting for about 65% of the approaches used【nasa_cmaps_technical_report.pdf p.4】."}
+{"key": "verify:original:37", "value": []}
+{"key": "verify:changed:37", "value": ["Unsupported claim: Probability theory was the most popular uncertainty theory in C-MAPSS publications, accounting for about 85% of the approaches used"]}
+{"key": "draft:38", "value": "The PHM08 Score was the most widely used performance measure, appearing in 10 of the 40 C‑MAPSS prognostics publications (≈25 %)【file p.5】."}
+{"key": "verify:original:38", "value": []}
+{"key": "verify:changed:38", "value": ["Unsupported claim: The PHM08 Score was the most widely used performance measure, appearing in 10 of the 52 C-MAPSS prognostics publications (≈25 %)."]}
+{"key": "draft:39", "value": "The most commonly selected sensor subset for C‑MAPSS was sensors 7, 8, 9, 12, 16, 17, and 20 [ nasa_cmaps_technical_report.pdf p.7 ]."}
+{"key": "verify:original:39", "value": []}
+{"key": "verify:changed:39", "value": ["Unsupported claim: The most commonly selected sensor subset for C-MAPSS was sensors 7, 8, 9, 12, 21, 17, and 20"]}

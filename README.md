@@ -54,6 +54,30 @@ scored at most -1.45 and in-scope ones at least +1.61, so a threshold of 0
 separates all of them. It was tuned on these questions, so it still needs a
 held-out set.
 
+**Verifier** (`make eval-verifier`): the analyst answered the 40 questions; for the 25
+drafts that contained a source-supported fact, one fact (AD number, date or number) was
+changed to a value that appears nowhere in the passages, using the perturbation code of
+my aviation-rag hallucination experiments. The verifier then checked the 25 correct and
+the 25 changed drafts:
+
+| | Rule check | Claim check (`gpt-oss-20b`) | Combined |
+|---|---|---|---|
+| Changed fact flagged | 25/25 | 24/25 | 25/25 |
+| Correct draft flagged (false alarm) | 1/25 | 4/25 | 5/25 |
+
+- The rule check looks for exactly this kind of error, so its detection rate is high by
+  design; the claim check rate and the false alarms are the informative numbers.
+- Error analysis on the first run (6/25 rule false alarms) found three causes, now fixed
+  and tested: AD numbers that only appear in the question, invisible characters in
+  citations, and a number counted as present because it was inside a longer one
+  ("16" in "2026-0161"). Because these fixes were found on the same 25 drafts, the rule
+  false alarm rate is optimistic until it is measured on new questions.
+- The remaining rule flag is a deadline the analyst calculated ("by 06 August 2027" from
+  "within 12 months after 06 August 2026"): correct, but not written in the source, so
+  the engineer is asked to check it.
+- 25 pairs is small: the result shows the verifier works on this error type, not a
+  precise rate. Changed facts are single-value errors; wrong reasoning is not tested.
+
 ## Run it
 
 ```bash

@@ -73,23 +73,51 @@ DATE = re.compile(
 
 def normalize(text):
     # the generator writes non-breaking hyphens and spaces, the PDFs plain ones
+    text = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", text)
     text = re.sub(r"[‐-―]", "-", text).replace(" ", " ").replace(" ", " ")
     # "06 March 2026" and "6 Mar 2026" are the same date: compare one form
     return DATE.sub(r"\1 \2 \3", text)
 
 
-def unsupported_identifiers(draft, passages):
+def unsupported_identifiers(draft, passages, question=""):
     """AD numbers, dates and numbers in the draft that appear in none of the passages."""
-    source = normalize(" ".join(p["text"] for p in passages))
+    # identifiers the engineer typed in the question are not claims made by the model
+    source = normalize(" ".join([question] + [p["text"] for p in passages]))
     cited = re.sub(r"\[[^\]]*\]", " ", normalize(draft))  # citations are not claims
-    return sorted({m for m in IDENTIFIER.findall(cited) if m not in source})
+    return sorted({m for m in IDENTIFIER.findall(cited) if not appears(m, source)})
+
+
+def appears(value, text):
+    """Whole-value match: "16" must not be found inside "2026-0161" or "160"."""
+    return re.search(rf"(?<!\d){re.escape(value)}(?!\d)", text) is not None
 
 
 def bad_citations(draft, passages):
     """Citations that point to a file and page the agent was never given."""
     given = {(p["source_file"], p["page"]) for p in passages}
-    cited = re.findall(r"\[([^\]\s]+\.pdf) p\.(\d+)\]", draft)
+    cited = re.findall(r"\[\s*([^\]\s]+\.pdf) p\.(\d+)\s*\]", normalize(draft))
     return sorted({f"{f} p.{n}" for f, n in cited if (f, int(n)) not in given})
+
+
+def rule_flags(draft, passages, question=""):
+    """Deterministic checks: identifiers and citations must match the retrieved passages."""
+    flags = [f"Not in sources: {x}" for x in unsupported_identifiers(draft, passages, question)]
+    flags += [f"Citation to a passage not retrieved: {c}" for c in bad_citations(draft, passages)]
+    if "[" not in draft:
+        flags.append("No citation in the answer")
+    return flags
+
+
+def llm_claim_flags(verifier, draft, passages):
+    """Claim-by-claim support check by the verifier model. Returns (claims, flags)."""
+    raw = verifier.invoke(
+        VERIFIER_PROMPT.format(passages=format_passages(passages), draft=draft)
+    ).content
+    try:
+        claims = json.loads(raw[raw.index("{") : raw.rindex("}") + 1])["claims"]
+    except (ValueError, KeyError):
+        return [], ["Verifier output could not be read, check the claims manually"]
+    return claims, [f"Unsupported claim: {c['claim']}" for c in claims if not c.get("supported")]
 
 
 def build_graph(retriever, checkpointer, analyst=None, verifier=None):
@@ -119,20 +147,13 @@ def build_graph(retriever, checkpointer, analyst=None, verifier=None):
 
     def verifier_agent(state):
         start = time.perf_counter()
-        flags = [f"Not in sources: {x}" for x in unsupported_identifiers(state["draft"], state["passages"])]
-        flags += [f"Citation to a passage not retrieved: {c}" for c in bad_citations(state["draft"], state["passages"])]
-        if "[" not in state["draft"]:
-            flags.append("No citation in the answer")
-        raw = verifier.invoke(
-            VERIFIER_PROMPT.format(passages=format_passages(state["passages"]), draft=state["draft"])
-        ).content
-        try:
-            claims = json.loads(raw[raw.index("{") : raw.rindex("}") + 1])["claims"]
-        except (ValueError, KeyError):
-            claims = []
-            flags.append("Verifier output could not be read, check the claims manually")
-        flags += [f"Unsupported claim: {c['claim']}" for c in claims if not c.get("supported")]
-        return {"flags": flags, "claims": claims, "llm_ms": state["llm_ms"] + (time.perf_counter() - start) * 1000}
+        flags = rule_flags(state["draft"], state["passages"], state["question"])
+        claims, claim_flags = llm_claim_flags(verifier, state["draft"], state["passages"])
+        return {
+            "flags": flags + claim_flags,
+            "claims": claims,
+            "llm_ms": state["llm_ms"] + (time.perf_counter() - start) * 1000,
+        }
 
     def human_review(state):
         # pauses the graph; resumed by Command(resume={"decision", "answer", "comment"})

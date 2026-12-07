@@ -71,6 +71,24 @@ def test_same_date_written_differently_is_not_flagged():
     assert unsupported_identifiers("Issued 07 Mar 2026.", source) == ["7 Mar 2026"]
 
 
+def test_number_hidden_inside_a_longer_number_is_still_flagged():
+    source = [dict(PASSAGES[0], text="AD 2026-0161: revise the AMP within 12 months.")]
+    assert unsupported_identifiers("Revise the AMP within 16 months.", source) == ["16"]
+    assert unsupported_identifiers("Revise the AMP within 12 months.", source) == []
+
+
+def test_identifier_taken_from_the_question_is_not_flagged():
+    # the passages may not repeat the AD number the engineer asked about
+    draft = "AD 2026-0161 is effective 19 February 2024 [easa_ad_a320.pdf p.1]."
+    assert unsupported_identifiers(draft, PASSAGES) == ["2026-0161"]
+    assert unsupported_identifiers(draft, PASSAGES, "What does AD 2026-0161 require?") == []
+
+
+def test_citation_with_spaces_or_invisible_characters_is_still_checked():
+    assert bad_citations("Issued 2024 [\u200b easa_ad_a320.pdf p.4 ].", PASSAGES) == ["easa_ad_a320.pdf p.4"]
+    assert bad_citations("Issued 2024 [\u200beasa_ad_a320.pdf p.1].", PASSAGES) == []
+
+
 # R1: a citation must point to a passage the agent was actually given
 def test_citation_to_a_page_never_retrieved_is_flagged():
     assert bad_citations(WRONG, PASSAGES) == ["easa_ad_a320.pdf p.4"]
