@@ -85,7 +85,9 @@ def test_identifier_taken_from_the_question_is_not_flagged():
 
 
 def test_citation_with_spaces_or_invisible_characters_is_still_checked():
-    assert bad_citations("Issued 2024 [\u200b easa_ad_a320.pdf p.4 ].", PASSAGES) == ["easa_ad_a320.pdf p.4"]
+    assert bad_citations("Issued 2024 [\u200b easa_ad_a320.pdf p.4 ].", PASSAGES) == [
+        "easa_ad_a320.pdf p.4"
+    ]
     assert bad_citations("Issued 2024 [\u200beasa_ad_a320.pdf p.1].", PASSAGES) == []
 
 
@@ -129,10 +131,14 @@ def test_edit_needs_the_corrected_answer(make_client):
 
 
 # R4 + R6: flags reach the engineer, and a correction becomes an evaluation case
-def test_flags_are_shown_and_the_correction_is_saved_as_eval_case(make_client, tmp_path, monkeypatch):
+def test_flags_are_shown_and_the_correction_is_saved_as_eval_case(
+    make_client, tmp_path, monkeypatch
+):
     feedback = tmp_path / "feedback.jsonl"
     monkeypatch.setattr("src.qra.store.FEEDBACK_FILE", feedback)
-    verdict = json.dumps({"claims": [{"claim": "effective 26 Feb", "supported": False, "reason": "p.1 says 19"}]})
+    verdict = json.dumps(
+        {"claims": [{"claim": "effective 26 Feb", "supported": False, "reason": "p.1 says 19"}]}
+    )
     client = make_client(draft=WRONG, verdict=verdict)
 
     run = ask(client)
@@ -163,7 +169,12 @@ def test_parallel_requests_share_the_database_safely(make_client):
     client = make_client()
     ask(client)
     with ThreadPoolExecutor(8) as pool:
-        codes = list(pool.map(lambda i: client.get("/metrics" if i % 2 else "/reviews?status=all").status_code, range(80)))
+        codes = list(
+            pool.map(
+                lambda i: client.get("/metrics" if i % 2 else "/reviews?status=all").status_code,
+                range(80),
+            )
+        )
     assert set(codes) == {200}
 
 

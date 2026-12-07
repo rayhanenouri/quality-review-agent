@@ -48,8 +48,10 @@ def main():
             "mrr": round(sum(1 / r for r in ranks if r) / len(questions), 3),
             "median_ms": round(median(latencies), 1),
         }
-        print(f"{name:<16} Hit@5 {hits}/{len(questions)}  MRR {results[name]['mrr']:.2f}  "
-              f"{results[name]['median_ms']:.0f} ms")
+        print(
+            f"{name:<16} Hit@5 {hits}/{len(questions)}  MRR {results[name]['mrr']:.2f}  "
+            f"{results[name]['median_ms']:.0f} ms"
+        )
 
     out = ROOT / "results" / "retrieval.json"
     out.parent.mkdir(exist_ok=True)

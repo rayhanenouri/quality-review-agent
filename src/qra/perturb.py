@@ -6,10 +6,21 @@ changed draft is wrong by construction and gives a known label.
 """
 
 import re
-from typing import Optional, Tuple
-MONTHS = (
-    "January February March April May June July August September October November December"
-).split()
+
+MONTHS = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+]
 AD_RE = re.compile(r"\b((?:19|20)\d{2})-(\d{4})((?:R\d+)?)\b")
 DATE_RE = re.compile(r"\b(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})\b")
 NUMBER_RE = re.compile(r"(?<![\w.-])(\d+(?:\.\d+)?)(?![\w-])")
@@ -32,7 +43,7 @@ def _number_in(context: str, value: str) -> bool:
     return re.search(rf"(?<![\d.]){re.escape(value)}(?![\d])", context) is not None
 
 
-def perturb_answer(answer: str, context: str) -> Optional[Tuple[str, dict]]:
+def perturb_answer(answer: str, context: str) -> tuple[str, dict] | None:
     """Return (perturbed answer, edit record) or None if no context-supported fact can be changed.
 
     The substitute value must NOT occur anywhere in the context; otherwise the altered claim could
@@ -67,6 +78,6 @@ def perturb_answer(answer: str, context: str) -> Optional[Tuple[str, dict]]:
     return None
 
 
-def _apply(answer: str, match: re.Match, new: str, kind: str) -> Tuple[str, dict]:
+def _apply(answer: str, match: re.Match, new: str, kind: str) -> tuple[str, dict]:
     perturbed = answer[: match.start()] + new + answer[match.end() :]
     return perturbed, {"kind": kind, "original": match.group(0), "perturbed": new}

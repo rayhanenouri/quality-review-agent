@@ -96,7 +96,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"result\": \"sent to engineer review\", \"run_id\": $json.run_id, \"flags\": $json.flags, \"review_queue\": \"http://localhost:8502\" } }}",
+        "responseBody": "={{ { \"result\": \"sent to engineer review\", \"run_id\": $json.run_id, \"flags\": $json.flags, \"review_queue\": \"http://localhost:8010/ui/\" } }}",
         "options": {}
       },
       "type": "n8n-nodes-base.respondToWebhook",

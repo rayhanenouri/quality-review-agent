@@ -6,6 +6,18 @@ on:
   pull_request:
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check src tests demo *.py
+      - run: black --check src tests demo *.py
+      - run: isort --check-only src tests demo *.py
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -16,3 +28,15 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t quality-review-agent .
+      - name: Start offline and answer /health
+        run: |
+          docker run -d --name api -p 8010:8010 -e GROQ_API_KEY=unused quality-review-agent
+          for i in $(seq 1 60); do curl -sf localhost:8010/health && exit 0; sleep 3; done
+          docker logs api; exit 1

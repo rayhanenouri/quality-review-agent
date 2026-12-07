@@ -14,12 +14,16 @@ question ──► n8n webhook ──► REST API (FastAPI)
                                 │
                      LangGraph workflow
    Retriever ──► Analyst ──► Verifier ──► ⏸ human review ──► final answer
- (LlamaIndex +   (gpt-oss-120b,  (rule check +        (Streamlit       + audit log
-  Qdrant, BM25,   cites file      gpt-oss-20b          review queue)    + feedback case
+ (LlamaIndex +   (gpt-oss-120b,  (rule check +        (web review      + audit log
+  Qdrant, BM25,   cites file      gpt-oss-20b          queue)           + feedback case
   rerank)         and page)       claim check)
         │
         └── best passage below threshold ──► refused, no LLM call
 ```
+
+**Live demo (recorded runs, no backend):** https://rayhanenouri.github.io/quality-review-agent/
+
+![Review queue: draft with the verifier's finding highlighted, next to the retrieved passages](images/review.png)
 
 ## What each part does
 
@@ -30,7 +34,7 @@ question ──► n8n webhook ──► REST API (FastAPI)
 | Analyst agent | Groq `gpt-oss-120b` | Short answer, every fact cited as `[file p.N]` |
 | Verifier agent | rules + Groq `gpt-oss-20b` | Flags AD numbers, dates and numbers absent from the sources, citations to pages never retrieved, and claims the smaller model finds unsupported |
 | Human review | LangGraph `interrupt`, SQLite checkpoints | The graph pauses until an engineer decides; a review can happen after a restart |
-| Audit and monitoring | SQLite, Streamlit | Refusal, flag, approval, edit and rejection rates, latencies, full audit log |
+| Review UI and monitoring | SQLite, HTML/JS served by FastAPI | Refusal, flag, approval, edit and rejection rates, latencies, full audit log |
 | Feedback loop | JSONL export | Edited and rejected answers are saved with the expert answer as new eval cases |
 | Orchestration | n8n | Webhook workflow that sends a question to the API and routes the result |
 
@@ -82,10 +86,21 @@ the 25 changed drafts:
 
 ```bash
 cp .env.example .env          # add a free Groq API key
-docker compose up -d --build  # API :8010, review app :8502, n8n :5678, Qdrant :6333
+docker compose up -d --build  # API and review UI :8010, n8n :5678, Qdrant :6333
 ```
 
-Open http://localhost:8502, ask a question, then review it in the queue.
+Open http://localhost:8010/ui/, ask a question, then review it in the queue.
+
+| Ask | Monitoring |
+|---|---|
+| ![Ask view with the four pipeline steps](images/ask.png) | ![Monitoring view with rates, latencies and the audit log](images/monitoring.png) |
+
+The UI is plain HTML, CSS and JavaScript in [frontend/](frontend/), served by the API, no build step.
+The [demo site](https://rayhanenouri.github.io/quality-review-agent/) is the same UI in replay mode:
+[demo/record_demo.py](demo/record_demo.py) records real runs and reviews from a running API into
+`demo/demo-data.json`, and the [Pages workflow](.github/workflows/pages.yml) publishes it.
+
+![n8n workflow](images/n8n-workflow.png)
 
 **n8n workflow** ([n8n/ask-workflow.json](n8n/ask-workflow.json)): Webhook → HTTP Request to
 `POST /questions` → If `status` is `refused` → respond "refused", otherwise respond with the
@@ -95,13 +110,14 @@ activate it, then:
 ```bash
 curl -X POST http://localhost:5678/webhook/ask -H 'content-type: application/json' \
   -d '{"question": "When did EASA AD 2024-0038 become effective?"}'
-# {"result":"sent to engineer review","run_id":"...","flags":[],"review_queue":"http://localhost:8502"}
+# {"result":"sent to engineer review","run_id":"...","flags":[],"review_queue":"http://localhost:8010/ui/"}
 ```
 
-Without Docker: `make install`, then `make api` and `make app` in two terminals
+Without Docker: `make install`, then `make api` and open http://localhost:8010/ui/
 (Qdrant runs embedded in `data/qdrant`).
 
-Tests (no network, fake LLMs and retriever): `make test`. Each test maps to a
+Tests (no network, fake LLMs and retriever): `make test`. CI runs lint (ruff, black, isort),
+the tests, and builds the Docker image and checks it starts offline. Each test maps to a
 requirement in [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## Limitations

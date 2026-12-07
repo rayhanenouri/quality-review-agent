@@ -8,7 +8,7 @@ evaluation cases, so expert feedback grows the test set.
 import json
 import sqlite3
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from statistics import median
 
@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS runs (
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def locked(method):
@@ -66,10 +66,18 @@ class RunStore:
             "INSERT INTO runs (run_id, created_at, question, status, top_score, retrieval_ms, llm_ms,"
             " sources, draft, flags, passages) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
             (
-                run_id, now(), question, status, state.get("top_score"),
-                state.get("retrieval_ms"), state.get("llm_ms"),
-                json.dumps([f"{p['source_file']} p.{p['page']}" for p in state.get("passages", [])]),
-                state.get("draft"), json.dumps(state.get("flags", [])),
+                run_id,
+                now(),
+                question,
+                status,
+                state.get("top_score"),
+                state.get("retrieval_ms"),
+                state.get("llm_ms"),
+                json.dumps(
+                    [f"{p['source_file']} p.{p['page']}" for p in state.get("passages", [])]
+                ),
+                state.get("draft"),
+                json.dumps(state.get("flags", [])),
                 json.dumps(state.get("passages", []), ensure_ascii=False),
             ),
         )
@@ -137,6 +145,8 @@ class RunStore:
             "edit_rate": rate([r for r in reviewed if r["status"] == "edited"], reviewed),
             "rejection_rate": rate([r for r in reviewed if r["status"] == "rejected"], reviewed),
             "flagged_rate": rate([r for r in answered if r["flags"]], answered),
-            "median_retrieval_ms": round(median(r["retrieval_ms"] for r in runs), 1) if runs else None,
+            "median_retrieval_ms": (
+                round(median(r["retrieval_ms"] for r in runs), 1) if runs else None
+            ),
             "median_llm_ms": round(median(r["llm_ms"] for r in answered), 1) if answered else None,
         }

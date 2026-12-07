@@ -191,7 +191,7 @@ function renderDetail() {
     ? `<div class="card"><h2>Refused before any LLM call</h2><p class="muted">The best passage scored ${run.top_score?.toFixed(2)}, below the threshold of 0: the documents do not cover this question, so no draft was shown to an engineer.</p></div>`
     : decided
       ? `<div class="card"><div class="card-head"><h2>Engineer decision</h2>${pill(run.status)}</div>
-          ${run.final_answer ? `<div class="final answer">${esc(run.final_answer)}</div>` : `<p class="muted">No answer released.</p>`}
+          ${run.final_answer ? `<div class="final answer">${renderAnswer({ draft: run.final_answer, flags: [] })}</div>` : `<p class="muted">No answer released.</p>`}
           ${run.comment ? `<p class="muted">Comment: ${esc(run.comment)}</p>` : ""}
           <div class="meta">Reviewed ${timeAgo(run.reviewed_at)}</div></div>`
       : `<div class="card decision">

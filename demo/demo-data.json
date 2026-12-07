@@ -1,0 +1,746 @@
+{
+ "runs": [
+  {
+   "run_id": "74ef54961947",
+   "created_at": "2026-12-07T20:35:24+00:00",
+   "question": "By when must the MAIC software be upgraded on Group 1 Falcon 7X aeroplanes?",
+   "status": "approved",
+   "top_score": 5.426968097686768,
+   "retrieval_ms": 229.72522501368076,
+   "llm_ms": 1291.298097014078,
+   "draft": "The MAIC software must be upgraded **within 12 months after 06 August 2026** (i.e., by 06 August 2027) for Group 1 Falcon 7X aeroplanes[EASA_AD_2026-0145R1_1.pdf p.3].",
+   "flags": [
+    "Not in sources: 6 Aug 2027"
+   ],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For the reason described above, EASA issued AD 2026-0145 retaining, for Falcon 7X aeroplanes, the \nrequirements of EASA AD 2022-0161-E, which was superseded, and requiring to upgrade the MAIC \nsoftware and amendment of the AFM.  \n \nSince that AD was issued, comments have been received about the need for additional work for \naeroplanes on which Dassault SB 7X-650 original issue has been embodied.",
+     "score": 5.426968097686768
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 3,
+     "text": "Proprietary document. Copies are not controlled. Confirm revision status through the EASA-Internet/Intranet. \n \nAn agency of the European Union \nPage 3 of 4 \nModification: \n(3)  For Group 1 aeroplanes: Within 12 months after 06 August 2026 [the effective date of the \noriginal issue of this AD], upgrade the MAIC software in accordance with the instructions of the \nSB.",
+     "score": 4.6644062995910645
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "which superseded EASA \nEmergency AD 2022-0161-E dated 04 August 2022. \n \nATA 27 – Flight Controls – Maintenance and Avionics Interface Computer Software – \nModification \n \n \nManufacturer(s): \nDassault Aviation (Dassault) \n \nApplicability: \nFalcon 7X aeroplanes, serial numbers (s/n) 2 up to 400 inclusive.",
+     "score": -1.255611777305603
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For Falcon 7X aeroplanes in post-mod M1000 configuration (commercially known as Falcon 8X) a \ncorresponding SB and AFM-CP have been issued and EASA issued AD 2025-0092 accordingly.",
+     "score": -1.9286352396011353
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nDASSAULT AVIATION \nType/Model designation(s): \nFalcon 7X aeroplanes \n \nEffective Date: Revision 01: 18 August 2026 \nOriginal Issue: 06 August 2026 \nTCDS Number(s): EASA.A.155 \nForeign AD: Not applicable \nRevision: This AD revises EASA AD 2026-0145 dated 23 July 2026,",
+     "score": -2.3052210807800293
+    }
+   ],
+   "final_answer": "The MAIC software must be upgraded **within 12 months after 06 August 2026** (i.e., by 06 August 2027) for Group 1 Falcon 7X aeroplanes[EASA_AD_2026-0145R1_1.pdf p.3].",
+   "comment": "",
+   "reviewed_at": "2026-12-07T21:02:27+00:00"
+  },
+  {
+   "run_id": "ac3a00b02c78",
+   "created_at": "2026-12-07T20:35:22+00:00",
+   "question": "Which aircraft and serial numbers does EASA AD 2026-0145R1 apply to?",
+   "status": "approved",
+   "top_score": 6.594498157501221,
+   "retrieval_ms": 258.70535099238623,
+   "llm_ms": 1239.2996679991484,
+   "draft": "EASA AD 2026‑0145R1 applies to **Falcon 7X aeroplanes** with **serial numbers 2 through 400 inclusive**[EASA_AD_2026-0145R1_1.pdf p.1].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "which superseded EASA \nEmergency AD 2022-0161-E dated 04 August 2022. \n \nATA 27 – Flight Controls – Maintenance and Avionics Interface Computer Software – \nModification \n \n \nManufacturer(s): \nDassault Aviation (Dassault) \n \nApplicability: \nFalcon 7X aeroplanes, serial numbers (s/n) 2 up to 400 inclusive.",
+     "score": 6.594498157501221
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For Falcon 7X aeroplanes in post-mod M1000 configuration (commercially known as Falcon 8X) a \ncorresponding SB and AFM-CP have been issued and EASA issued AD 2025-0092 accordingly.",
+     "score": 6.500551700592041
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nDASSAULT AVIATION \nType/Model designation(s): \nFalcon 7X aeroplanes \n \nEffective Date: Revision 01: 18 August 2026 \nOriginal Issue: 06 August 2026 \nTCDS Number(s): EASA.A.155 \nForeign AD: Not applicable \nRevision: This AD revises EASA AD 2026-0145 dated 23 July 2026,",
+     "score": 6.41851282119751
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "Consequently, \nno person may operate an aircraft to which an AD applies, except in accordance with the requirements o f that AD, unless otherwise specified by the \nAgency [Regulation (EU) 1321/2014 Annex I Part M.A.303, or Annex Vb Part ML.A.303, as applicable] or agreed with the Authority of the State of Registry \n[Regulation (EU) 2018/1139, Article 71 exemption].",
+     "score": 5.666269302368164
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nAIRBUS S.A.S. \nType/Model designation(s): \nA318, A319, A320 and A321 aeroplanes \n \nEffective Date: 19 February 2024 \nTCDS Number(s): EASA.A.064 \nForeign AD: Not applicable \nSupersedure: This AD supersedes EASA AD 2021-0183R1 dated 20 September 2021.",
+     "score": 5.030502796173096
+    }
+   ],
+   "final_answer": "EASA AD 2026‑0145R1 applies to **Falcon 7X aeroplanes** with **serial numbers 2 through 400 inclusive**[EASA_AD_2026-0145R1_1.pdf p.1].",
+   "comment": "Checked on page 2",
+   "reviewed_at": "2026-12-07T21:05:30+00:00"
+  },
+  {
+   "run_id": "6be4885f59cb",
+   "created_at": "2026-12-07T20:35:22+00:00",
+   "question": "What is the weather forecast for Hamburg tomorrow?",
+   "status": "refused",
+   "top_score": -11.12582778930664,
+   "retrieval_ms": 232.32711799209937,
+   "llm_ms": 0.0,
+   "draft": "Not found in the documents: no passage is relevant enough to answer.",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "nasa_cmaps_technical_report.pdf",
+     "page": 10,
+     "text": "Raftery, A., Gneiting, T., Balabdaoui, F., & Polakowski, M.\n(2003). Using bayesian model averaging to calibrate\nforecast ensembles. American Meteorological Society,\n133(5), 1155-1174.\nRamasso, E. (2009). Contribution of belief functions to hid-\nden Markov models with an application to fault diag-\nnosis. In Machine learning for signal processing.\nRamasso, E.",
+     "score": -11.12582778930664
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 2,
+     "text": "Additionally, typographical errors were identified in Appendix 1 of that AD. Prompted by \nthis development EASA issued EASA AD 2021-0183R1, accordingly.  \n \nSince EASA AD 2021-0183R1 was issued, Airbus and the galley manufacturer developed a \nmodification to restore the design integrity of the affected galleys, and Airbus issued the \nmodification SB, as defined in this AD, providing instructions for in-service galley modification.",
+     "score": -11.255414009094238
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 2,
+     "text": "To address this potential unsafe condition, Airbus issued the inspection SB, providing instructions to \ninspect the affected parts, and EASA issued AD 2021-0183 to require repetitive general visual \ninspections (GVI) of each affected part and, depending on findings, accomplishment of applicable \ncorrective action(s).  \n \nAfter that AD was issued, it was determined that, following accomplishment of a certain repair, \nsubsequent inspection of the repaired area could be deferred beyond the established inspection \ninterval.",
+     "score": -11.258479118347168
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 4,
+     "text": "CFM CFM56-7B Service Bulletin S/B 72-0579 Revision 10 dated 12 June 2025. \nCFM CFM56-7B Service Bulletin S/B 72-0732 Revision 03 dated 09 September 2025. \nCFM CFM56-7B Service Bulletin S/B 72-0807 Revision 02 dated 27 August 2025.",
+     "score": -11.260883331298828
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 4,
+     "text": "CFM CFM56-7B ESM Chapter 05-12-04 (Effect G “7B Non /3” and Effect F “7B /3”) Revision 33 dated \n15 November 2006 to Revision 56 dated 15 July 2017. \nCFM CFM56-7B Service Bulletin S/B 72-0558 Revision 06 dated 03 March 2026.",
+     "score": -11.273672103881836
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "087bb16245c4",
+   "created_at": "2026-12-07T20:35:22+00:00",
+   "question": "What is the inspection interval for the Boeing 787 main battery?",
+   "status": "refused",
+   "top_score": -3.9160263538360596,
+   "retrieval_ms": 221.19176598789636,
+   "llm_ms": 0.0,
+   "draft": "Not found in the documents: no passage is relevant enough to answer.",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (for FC \noptimized), perform the ‘repetitive inspection of structure to ensure continued airworthiness’ \nin accordance with the instructions of the inspection SB.",
+     "score": -3.9160263538360596
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "Repetitive Inspection: \n(3)  For Group 1 aeroplanes: Within 2 600 FC since Airbus SB embodiment and, thereafter, at \nintervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first (for FH \noptimized), or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (for FC \noptimized),",
+     "score": -4.554550647735596
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 2,
+     "text": "To address this potential unsafe condition, Airbus issued the inspection SB, providing instructions to \ninspect the affected parts, and EASA issued AD 2021-0183 to require repetitive general visual \ninspections (GVI) of each affected part and, depending on findings, accomplishment of applicable \ncorrective action(s).  \n \nAfter that AD was issued, it was determined that, following accomplishment of a certain repair, \nsubsequent inspection of the repaired area could be deferred beyond the established inspection \ninterval.",
+     "score": -5.218381881713867
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 4,
+     "text": "Thereafter, inspect that panel and/or retainer block at intervals not exceeding 6 months, as \nrequired by paragraph (1) of this AD. \n \nTerminating Action:  \n(6) Modification of an affected part on an aeroplane, accomplished in accordance with the \ninstructions of the modification SB, constitutes terminating action for the initial and repetitive \ninspections as required by paragraphs (1) and (5) of this AD, as applicable, for that galley.",
+     "score": -7.091887474060059
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 2,
+     "text": "The means of inspection is now restricted to \nFluorescent Penetrant Inspection (FPI) for locations “C1” and “C2” of the LPT rear frame, whereas \nEddy Current Inspection (ECI) was also allowed previously as an alternative for on-wing inspection. \nAccomplishment of the inspection instructions of these SBs, as applicable depending on engine \nmodel, has also been identified as mandatory for the continued airworthiness of CFM56-7B \nengines.",
+     "score": -7.712631702423096
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "41ef915c56e9",
+   "created_at": "2026-12-07T20:35:20+00:00",
+   "question": "What are the repetitive inspection intervals for Group 1 in AD 2026-0135?",
+   "status": "approved",
+   "top_score": 7.998382568359375,
+   "retrieval_ms": 268.0374970077537,
+   "llm_ms": 2353.859023016412,
+   "draft": "For Group 1 aeroplanes the repetitive inspection must be done (1) within 2 600 flight cycles (FC) after the Airbus SB is embodied, and then (2) at intervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first (FH‑optimized), **or** at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (FC‑optimized) [​EASA_AD_2026-0135_1.pdf p.3].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "Repetitive Inspection: \n(3)  For Group 1 aeroplanes: Within 2 600 FC since Airbus SB embodiment and, thereafter, at \nintervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first (for FH \noptimized), or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (for FC \noptimized),",
+     "score": 7.998382568359375
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (for FC \noptimized), perform the ‘repetitive inspection of structure to ensure continued airworthiness’ \nin accordance with the instructions of the inspection SB.",
+     "score": 6.209312438964844
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "Where the inspection SB provides \ninstruction to “stop work and contact EFW”, this AD requires to contact EFW for repair \ninstructions and to accomplish those instructions accordingly. \n \nTerminating Action: \n(5)  For Group 1 aeroplanes: Modification of an aeroplane in accordance with the instruction of the \nmodification SB constitutes terminating action for the ‘repetitive inspection of structure’ as \nrequired by paragraph (3) of this AD for that aeroplane.",
+     "score": 4.739971160888672
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 2,
+     "text": "• Group 3 aeroplanes are those having the Airbus SB embodied, and listed as Config 003 in the \ninspection SB. \n• Group 4 aeroplanes are those not having the Airbus SB embodied. \n \nReason: \nAirbus issued the Airbus SB as a terminating action for the repetitive special detailed inspection \n(SDI) tasks 534017-01-01 and 534017-02-01.",
+     "score": 4.30653190612793
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 2,
+     "text": "In addition, EFW issued the modification SB, which constitutes terminating action for the repetitive \ninspections as defined in the inspection SB.  \n \nFor the reason described above, this AD requires a one-time and repetitive inspections of certain \naeroplanes having the Airbus SB embodied, and introduces a concurrent modification requirement \nfor aeroplanes not having the Airbus SB embodied. \n \nAfter the publication of the Proposal to issue this AD, referencing EFW SB EFW-SB-53-0217 rev.",
+     "score": 3.836674690246582
+    }
+   ],
+   "final_answer": "For Group 1 aeroplanes the repetitive inspection must be done (1) within 2 600 flight cycles (FC) after the Airbus SB is embodied, and then (2) at intervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first (FH‑optimized), **or** at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (FC‑optimized) [​EASA_AD_2026-0135_1.pdf p.3].",
+   "comment": "",
+   "reviewed_at": "2026-12-07T21:07:04+00:00"
+  },
+  {
+   "run_id": "32014c88767d",
+   "created_at": "2026-12-07T20:35:17+00:00",
+   "question": "What does MAIC stand for in the Falcon 7X AD?",
+   "status": "approved",
+   "top_score": 5.292431831359863,
+   "retrieval_ms": 240.23371099610813,
+   "llm_ms": 1073.8215230085189,
+   "draft": "MAIC stands for **Maintenance and Avionics Interface Computers**[EASA_AD_2026-0145R1_1.pdf p.2].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For the reason described above, EASA issued AD 2026-0145 retaining, for Falcon 7X aeroplanes, the \nrequirements of EASA AD 2022-0161-E, which was superseded, and requiring to upgrade the MAIC \nsoftware and amendment of the AFM.  \n \nSince that AD was issued, comments have been received about the need for additional work for \naeroplanes on which Dassault SB 7X-650 original issue has been embodied.",
+     "score": 5.292431831359863
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For Falcon 7X aeroplanes in post-mod M1000 configuration (commercially known as Falcon 8X) a \ncorresponding SB and AFM-CP have been issued and EASA issued AD 2025-0092 accordingly.",
+     "score": 1.0144274234771729
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "After that AD was issued, Dassault developed mod M2138, that introduces changes in the \nMaintenance and Avionics Interface Computers (MAIC) software to restore crew awareness about \ninboard slat configuration in case of slats failures; issued the SB for retrofit installation; and defined \nthe AFM-CP0189, including improved procedures to cope with slats failures.",
+     "score": 0.2841554880142212
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nDASSAULT AVIATION \nType/Model designation(s): \nFalcon 7X aeroplanes \n \nEffective Date: Revision 01: 18 August 2026 \nOriginal Issue: 06 August 2026 \nTCDS Number(s): EASA.A.155 \nForeign AD: Not applicable \nRevision: This AD revises EASA AD 2026-0145 dated 23 July 2026,",
+     "score": -0.15052548050880432
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 4,
+     "text": "Proprietary document. Copies are not controlled. Confirm revision status through the EASA-Internet/Intranet. \n \nAn agency of the European Union \nPage 4 of 4 \nDassault Falcon 7X AFM DGT105608 Revision 26 dated 30 April 2026.  \n \nThe use of later approved revisions of the above-mentioned documents is acceptable for \ncompliance with the requirements of this AD. \n \nRemarks: \n1.",
+     "score": -0.8830143809318542
+    }
+   ],
+   "final_answer": "MAIC stands for **Maintenance and Avionics Interface Computers**[EASA_AD_2026-0145R1_1.pdf p.2].",
+   "comment": "",
+   "reviewed_at": "2026-12-07T21:06:37+00:00"
+  },
+  {
+   "run_id": "4e792727d19c",
+   "created_at": "2026-12-07T20:35:16+00:00",
+   "question": "By when must the AMP be revised under AD 2026-0161?",
+   "status": "approved",
+   "top_score": 6.60511589050293,
+   "retrieval_ms": 242.58792299951892,
+   "llm_ms": 1625.5599859869108,
+   "draft": "The approved Aircraft Maintenance Programme must be revised **within 12 months after the effective date of AD 2026‑0161**[EASA_AD_2026-0161_2.pdf p.3].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 3,
+     "text": "Credit: \n(5) If, before the effective date of this AD, the AMP has been revised to incorporate the \nmaintenance tasks and life limitations as specified in a previous ALS revision, that action \nensures the continued accomplishment of those tasks and limitations.",
+     "score": 6.60511589050293
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 4,
+     "text": "Consequently, after \nrevising the AMP, as required by paragraph (4) or (5) of this AD, as applicable, it is not necessary \nthat accomplishment of individual action is recorded for demonstration of AD compliance on a \ncontinued basis. \n \nRef. Publications: \nCFM CFM56-7B ESM Chapter 05-21-03 Revision 33 dated 15 November 2006 to Revision 66 dated \n15 July 2025.",
+     "score": 5.918275833129883
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 4,
+     "text": "An agency of the European Union \nPage 4 of 5 \nparagraph (1) of this AD for that engine.  \n \nRecording AD Compliance: \n(7) When the AMP of an aircraft has been revised as required by paragraph (4) or (5) of this AD, as \napplicable, that action ensures continued accomplishment of the tasks as required by the \nparagraphs (1) or (2) and (3) of this AD, as applicable for that aircraft.",
+     "score": 5.456367015838623
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 3,
+     "text": "If no compliance time is identified in the ALS, accomplish the \napplicable corrective action(s) before next flight. If a detected discrepancy is not identified in \nthe ALS, before next flight, contact CFM for approved instructions and accomplish those \ninstructions accordingly.  \n \nAMP Revision: \n(4) Within 12 months after the effective date of this AD, revise the approved AMP by incorporating \nthe limitations, tasks and associated thresholds and intervals described in the ALS, as applicable \nto engine model and depending on engine configuration.",
+     "score": 4.390010833740234
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 3,
+     "text": "Consequently, for an engine to which that AMP applies, it is acceptable to accomplish the new \nand/or more restrictive tasks and limitations as specified in the ALS, as applicable to engine \nmodel and depending on engine configuration, within the compliance times (see Note 1 of this \nAD) as specified in the ALS, to comply with paragraph (1) or (2) of this AD, as applicable.",
+     "score": 2.5934042930603027
+    }
+   ],
+   "final_answer": "The approved Aircraft Maintenance Programme must be revised **within 12 months after the effective date of AD 2026‑0161**[EASA_AD_2026-0161_2.pdf p.3].",
+   "comment": "",
+   "reviewed_at": "2026-12-07T21:06:50+00:00"
+  },
+  {
+   "run_id": "793efd41c4f4",
+   "created_at": "2026-12-07T20:35:14+00:00",
+   "question": "When was EASA AD 2024-0038 issued and when did it become effective?",
+   "status": "approved",
+   "top_score": 6.775914192199707,
+   "retrieval_ms": 248.6171380005544,
+   "llm_ms": 1116.2532119924435,
+   "draft": "EASA AD 2024‑0038 was issued on 5 February 2024 [​easa_ad_a320.pdf p.1] and its effective date is 19 February 2024 [​easa_ad_a320.pdf p.1].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 3,
+     "text": "or within 12 months after 18 August 2021 [the effective date of the EASA AD  \n2021-0183 at original issue], whichever occurs later, and, thereafter, at intervals not \nexceeding 6 months, accomplish a GVI of each affected part in accordance with the \ninstructions of the inspection SB (see Note 1 of this AD).",
+     "score": 6.775914192199707
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 1,
+     "text": "An agency of the European Union \nPage 1 of 10 \nAirworthiness Directive \nAD No.:  2024-0038 \nIssued: 05 February 2024 \nNote: This Airworthiness Directive (AD) is issued by EASA, acting in accordance with Regulation \n(EU) 2018/1139 on behalf of the European Union, its Member States and of the European third \ncountries that participate in the activities of EASA under Article 129 of that Regulation.",
+     "score": 6.312711238861084
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nAIRBUS S.A.S. \nType/Model designation(s): \nA318, A319, A320 and A321 aeroplanes \n \nEffective Date: 19 February 2024 \nTCDS Number(s): EASA.A.064 \nForeign AD: Not applicable \nSupersedure: This AD supersedes EASA AD 2021-0183R1 dated 20 September 2021.",
+     "score": 5.295397758483887
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 3,
+     "text": "Proprietary document. Copies are not controlled. Confirm revision status through the EASA-Internet/Intranet. \n \nAn agency of the European Union \nPage 3 of 4 \nModification: \n(3)  For Group 1 aeroplanes: Within 12 months after 06 August 2026 [the effective date of the \noriginal issue of this AD], upgrade the MAIC software in accordance with the instructions of the \nSB.",
+     "score": 4.668776512145996
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "155 \nForeign AD: Not applicable \nRevision: This AD revises EASA AD 2026-0145 dated 23 July 2026, which superseded EASA \nEmergency AD 2022-0161-E dated 04 August 2022.",
+     "score": 4.636926651000977
+    }
+   ],
+   "final_answer": "EASA AD 2024‑0038 was issued on 5 February 2024 [​easa_ad_a320.pdf p.1] and its effective date is 19 February 2024 [​easa_ad_a320.pdf p.1].",
+   "comment": "Dates checked on page 1",
+   "reviewed_at": "2026-12-07T21:05:15+00:00"
+  }
+ ],
+ "replays": [
+  {
+   "run_id": "793efd41c4f4",
+   "created_at": "2026-12-07T20:35:14+00:00",
+   "question": "When was EASA AD 2024-0038 issued and when did it become effective?",
+   "status": "pending_review",
+   "top_score": 6.775914192199707,
+   "retrieval_ms": 248.6171380005544,
+   "llm_ms": 1116.2532119924435,
+   "draft": "EASA AD 2024‑0038 was issued on 5 February 2024 [​easa_ad_a320.pdf p.1] and its effective date is 19 February 2024 [​easa_ad_a320.pdf p.1].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 3,
+     "text": "or within 12 months after 18 August 2021 [the effective date of the EASA AD  \n2021-0183 at original issue], whichever occurs later, and, thereafter, at intervals not \nexceeding 6 months, accomplish a GVI of each affected part in accordance with the \ninstructions of the inspection SB (see Note 1 of this AD).",
+     "score": 6.775914192199707
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 1,
+     "text": "An agency of the European Union \nPage 1 of 10 \nAirworthiness Directive \nAD No.:  2024-0038 \nIssued: 05 February 2024 \nNote: This Airworthiness Directive (AD) is issued by EASA, acting in accordance with Regulation \n(EU) 2018/1139 on behalf of the European Union, its Member States and of the European third \ncountries that participate in the activities of EASA under Article 129 of that Regulation.",
+     "score": 6.312711238861084
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nAIRBUS S.A.S. \nType/Model designation(s): \nA318, A319, A320 and A321 aeroplanes \n \nEffective Date: 19 February 2024 \nTCDS Number(s): EASA.A.064 \nForeign AD: Not applicable \nSupersedure: This AD supersedes EASA AD 2021-0183R1 dated 20 September 2021.",
+     "score": 5.295397758483887
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 3,
+     "text": "Proprietary document. Copies are not controlled. Confirm revision status through the EASA-Internet/Intranet. \n \nAn agency of the European Union \nPage 3 of 4 \nModification: \n(3)  For Group 1 aeroplanes: Within 12 months after 06 August 2026 [the effective date of the \noriginal issue of this AD], upgrade the MAIC software in accordance with the instructions of the \nSB.",
+     "score": 4.668776512145996
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "155 \nForeign AD: Not applicable \nRevision: This AD revises EASA AD 2026-0145 dated 23 July 2026, which superseded EASA \nEmergency AD 2022-0161-E dated 04 August 2022.",
+     "score": 4.636926651000977
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "4e792727d19c",
+   "created_at": "2026-12-07T20:35:16+00:00",
+   "question": "By when must the AMP be revised under AD 2026-0161?",
+   "status": "pending_review",
+   "top_score": 6.60511589050293,
+   "retrieval_ms": 242.58792299951892,
+   "llm_ms": 1625.5599859869108,
+   "draft": "The approved Aircraft Maintenance Programme must be revised **within 12 months after the effective date of AD 2026‑0161**[EASA_AD_2026-0161_2.pdf p.3].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 3,
+     "text": "Credit: \n(5) If, before the effective date of this AD, the AMP has been revised to incorporate the \nmaintenance tasks and life limitations as specified in a previous ALS revision, that action \nensures the continued accomplishment of those tasks and limitations.",
+     "score": 6.60511589050293
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 4,
+     "text": "Consequently, after \nrevising the AMP, as required by paragraph (4) or (5) of this AD, as applicable, it is not necessary \nthat accomplishment of individual action is recorded for demonstration of AD compliance on a \ncontinued basis. \n \nRef. Publications: \nCFM CFM56-7B ESM Chapter 05-21-03 Revision 33 dated 15 November 2006 to Revision 66 dated \n15 July 2025.",
+     "score": 5.918275833129883
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 4,
+     "text": "An agency of the European Union \nPage 4 of 5 \nparagraph (1) of this AD for that engine.  \n \nRecording AD Compliance: \n(7) When the AMP of an aircraft has been revised as required by paragraph (4) or (5) of this AD, as \napplicable, that action ensures continued accomplishment of the tasks as required by the \nparagraphs (1) or (2) and (3) of this AD, as applicable for that aircraft.",
+     "score": 5.456367015838623
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 3,
+     "text": "If no compliance time is identified in the ALS, accomplish the \napplicable corrective action(s) before next flight. If a detected discrepancy is not identified in \nthe ALS, before next flight, contact CFM for approved instructions and accomplish those \ninstructions accordingly.  \n \nAMP Revision: \n(4) Within 12 months after the effective date of this AD, revise the approved AMP by incorporating \nthe limitations, tasks and associated thresholds and intervals described in the ALS, as applicable \nto engine model and depending on engine configuration.",
+     "score": 4.390010833740234
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 3,
+     "text": "Consequently, for an engine to which that AMP applies, it is acceptable to accomplish the new \nand/or more restrictive tasks and limitations as specified in the ALS, as applicable to engine \nmodel and depending on engine configuration, within the compliance times (see Note 1 of this \nAD) as specified in the ALS, to comply with paragraph (1) or (2) of this AD, as applicable.",
+     "score": 2.5934042930603027
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "32014c88767d",
+   "created_at": "2026-12-07T20:35:17+00:00",
+   "question": "What does MAIC stand for in the Falcon 7X AD?",
+   "status": "pending_review",
+   "top_score": 5.292431831359863,
+   "retrieval_ms": 240.23371099610813,
+   "llm_ms": 1073.8215230085189,
+   "draft": "MAIC stands for **Maintenance and Avionics Interface Computers**[EASA_AD_2026-0145R1_1.pdf p.2].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For the reason described above, EASA issued AD 2026-0145 retaining, for Falcon 7X aeroplanes, the \nrequirements of EASA AD 2022-0161-E, which was superseded, and requiring to upgrade the MAIC \nsoftware and amendment of the AFM.  \n \nSince that AD was issued, comments have been received about the need for additional work for \naeroplanes on which Dassault SB 7X-650 original issue has been embodied.",
+     "score": 5.292431831359863
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For Falcon 7X aeroplanes in post-mod M1000 configuration (commercially known as Falcon 8X) a \ncorresponding SB and AFM-CP have been issued and EASA issued AD 2025-0092 accordingly.",
+     "score": 1.0144274234771729
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "After that AD was issued, Dassault developed mod M2138, that introduces changes in the \nMaintenance and Avionics Interface Computers (MAIC) software to restore crew awareness about \ninboard slat configuration in case of slats failures; issued the SB for retrofit installation; and defined \nthe AFM-CP0189, including improved procedures to cope with slats failures.",
+     "score": 0.2841554880142212
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nDASSAULT AVIATION \nType/Model designation(s): \nFalcon 7X aeroplanes \n \nEffective Date: Revision 01: 18 August 2026 \nOriginal Issue: 06 August 2026 \nTCDS Number(s): EASA.A.155 \nForeign AD: Not applicable \nRevision: This AD revises EASA AD 2026-0145 dated 23 July 2026,",
+     "score": -0.15052548050880432
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 4,
+     "text": "Proprietary document. Copies are not controlled. Confirm revision status through the EASA-Internet/Intranet. \n \nAn agency of the European Union \nPage 4 of 4 \nDassault Falcon 7X AFM DGT105608 Revision 26 dated 30 April 2026.  \n \nThe use of later approved revisions of the above-mentioned documents is acceptable for \ncompliance with the requirements of this AD. \n \nRemarks: \n1.",
+     "score": -0.8830143809318542
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "41ef915c56e9",
+   "created_at": "2026-12-07T20:35:20+00:00",
+   "question": "What are the repetitive inspection intervals for Group 1 in AD 2026-0135?",
+   "status": "pending_review",
+   "top_score": 7.998382568359375,
+   "retrieval_ms": 268.0374970077537,
+   "llm_ms": 2353.859023016412,
+   "draft": "For Group 1 aeroplanes the repetitive inspection must be done (1) within 2 600 flight cycles (FC) after the Airbus SB is embodied, and then (2) at intervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first (FH‑optimized), **or** at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (FC‑optimized) [​EASA_AD_2026-0135_1.pdf p.3].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "Repetitive Inspection: \n(3)  For Group 1 aeroplanes: Within 2 600 FC since Airbus SB embodiment and, thereafter, at \nintervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first (for FH \noptimized), or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (for FC \noptimized),",
+     "score": 7.998382568359375
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (for FC \noptimized), perform the ‘repetitive inspection of structure to ensure continued airworthiness’ \nin accordance with the instructions of the inspection SB.",
+     "score": 6.209312438964844
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "Where the inspection SB provides \ninstruction to “stop work and contact EFW”, this AD requires to contact EFW for repair \ninstructions and to accomplish those instructions accordingly. \n \nTerminating Action: \n(5)  For Group 1 aeroplanes: Modification of an aeroplane in accordance with the instruction of the \nmodification SB constitutes terminating action for the ‘repetitive inspection of structure’ as \nrequired by paragraph (3) of this AD for that aeroplane.",
+     "score": 4.739971160888672
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 2,
+     "text": "• Group 3 aeroplanes are those having the Airbus SB embodied, and listed as Config 003 in the \ninspection SB. \n• Group 4 aeroplanes are those not having the Airbus SB embodied. \n \nReason: \nAirbus issued the Airbus SB as a terminating action for the repetitive special detailed inspection \n(SDI) tasks 534017-01-01 and 534017-02-01.",
+     "score": 4.30653190612793
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 2,
+     "text": "In addition, EFW issued the modification SB, which constitutes terminating action for the repetitive \ninspections as defined in the inspection SB.  \n \nFor the reason described above, this AD requires a one-time and repetitive inspections of certain \naeroplanes having the Airbus SB embodied, and introduces a concurrent modification requirement \nfor aeroplanes not having the Airbus SB embodied. \n \nAfter the publication of the Proposal to issue this AD, referencing EFW SB EFW-SB-53-0217 rev.",
+     "score": 3.836674690246582
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "ac3a00b02c78",
+   "created_at": "2026-12-07T20:35:22+00:00",
+   "question": "Which aircraft and serial numbers does EASA AD 2026-0145R1 apply to?",
+   "status": "pending_review",
+   "top_score": 6.594498157501221,
+   "retrieval_ms": 258.70535099238623,
+   "llm_ms": 1239.2996679991484,
+   "draft": "EASA AD 2026‑0145R1 applies to **Falcon 7X aeroplanes** with **serial numbers 2 through 400 inclusive**[EASA_AD_2026-0145R1_1.pdf p.1].",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "which superseded EASA \nEmergency AD 2022-0161-E dated 04 August 2022. \n \nATA 27 – Flight Controls – Maintenance and Avionics Interface Computer Software – \nModification \n \n \nManufacturer(s): \nDassault Aviation (Dassault) \n \nApplicability: \nFalcon 7X aeroplanes, serial numbers (s/n) 2 up to 400 inclusive.",
+     "score": 6.594498157501221
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For Falcon 7X aeroplanes in post-mod M1000 configuration (commercially known as Falcon 8X) a \ncorresponding SB and AFM-CP have been issued and EASA issued AD 2025-0092 accordingly.",
+     "score": 6.500551700592041
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nDASSAULT AVIATION \nType/Model designation(s): \nFalcon 7X aeroplanes \n \nEffective Date: Revision 01: 18 August 2026 \nOriginal Issue: 06 August 2026 \nTCDS Number(s): EASA.A.155 \nForeign AD: Not applicable \nRevision: This AD revises EASA AD 2026-0145 dated 23 July 2026,",
+     "score": 6.41851282119751
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "Consequently, \nno person may operate an aircraft to which an AD applies, except in accordance with the requirements o f that AD, unless otherwise specified by the \nAgency [Regulation (EU) 1321/2014 Annex I Part M.A.303, or Annex Vb Part ML.A.303, as applicable] or agreed with the Authority of the State of Registry \n[Regulation (EU) 2018/1139, Article 71 exemption].",
+     "score": 5.666269302368164
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nAIRBUS S.A.S. \nType/Model designation(s): \nA318, A319, A320 and A321 aeroplanes \n \nEffective Date: 19 February 2024 \nTCDS Number(s): EASA.A.064 \nForeign AD: Not applicable \nSupersedure: This AD supersedes EASA AD 2021-0183R1 dated 20 September 2021.",
+     "score": 5.030502796173096
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "6be4885f59cb",
+   "created_at": "2026-12-07T20:35:22+00:00",
+   "question": "What is the weather forecast for Hamburg tomorrow?",
+   "status": "refused",
+   "top_score": -11.12582778930664,
+   "retrieval_ms": 232.32711799209937,
+   "llm_ms": 0.0,
+   "draft": "Not found in the documents: no passage is relevant enough to answer.",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "nasa_cmaps_technical_report.pdf",
+     "page": 10,
+     "text": "Raftery, A., Gneiting, T., Balabdaoui, F., & Polakowski, M.\n(2003). Using bayesian model averaging to calibrate\nforecast ensembles. American Meteorological Society,\n133(5), 1155-1174.\nRamasso, E. (2009). Contribution of belief functions to hid-\nden Markov models with an application to fault diag-\nnosis. In Machine learning for signal processing.\nRamasso, E.",
+     "score": -11.12582778930664
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 2,
+     "text": "Additionally, typographical errors were identified in Appendix 1 of that AD. Prompted by \nthis development EASA issued EASA AD 2021-0183R1, accordingly.  \n \nSince EASA AD 2021-0183R1 was issued, Airbus and the galley manufacturer developed a \nmodification to restore the design integrity of the affected galleys, and Airbus issued the \nmodification SB, as defined in this AD, providing instructions for in-service galley modification.",
+     "score": -11.255414009094238
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 2,
+     "text": "To address this potential unsafe condition, Airbus issued the inspection SB, providing instructions to \ninspect the affected parts, and EASA issued AD 2021-0183 to require repetitive general visual \ninspections (GVI) of each affected part and, depending on findings, accomplishment of applicable \ncorrective action(s).  \n \nAfter that AD was issued, it was determined that, following accomplishment of a certain repair, \nsubsequent inspection of the repaired area could be deferred beyond the established inspection \ninterval.",
+     "score": -11.258479118347168
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 4,
+     "text": "CFM CFM56-7B Service Bulletin S/B 72-0579 Revision 10 dated 12 June 2025. \nCFM CFM56-7B Service Bulletin S/B 72-0732 Revision 03 dated 09 September 2025. \nCFM CFM56-7B Service Bulletin S/B 72-0807 Revision 02 dated 27 August 2025.",
+     "score": -11.260883331298828
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 4,
+     "text": "CFM CFM56-7B ESM Chapter 05-12-04 (Effect G “7B Non /3” and Effect F “7B /3”) Revision 33 dated \n15 November 2006 to Revision 56 dated 15 July 2017. \nCFM CFM56-7B Service Bulletin S/B 72-0558 Revision 06 dated 03 March 2026.",
+     "score": -11.273672103881836
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "087bb16245c4",
+   "created_at": "2026-12-07T20:35:22+00:00",
+   "question": "What is the inspection interval for the Boeing 787 main battery?",
+   "status": "refused",
+   "top_score": -3.9160263538360596,
+   "retrieval_ms": 221.19176598789636,
+   "llm_ms": 0.0,
+   "draft": "Not found in the documents: no passage is relevant enough to answer.",
+   "flags": [],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (for FC \noptimized), perform the ‘repetitive inspection of structure to ensure continued airworthiness’ \nin accordance with the instructions of the inspection SB.",
+     "score": -3.9160263538360596
+    },
+    {
+     "source_file": "EASA_AD_2026-0135_1.pdf",
+     "page": 3,
+     "text": "Repetitive Inspection: \n(3)  For Group 1 aeroplanes: Within 2 600 FC since Airbus SB embodiment and, thereafter, at \nintervals not exceeding 1 200 FC or 8 000 flight hours (FH), whichever occurs first (for FH \noptimized), or at intervals not exceeding 1 500 FC or 5 000 FH, whichever occurs first (for FC \noptimized),",
+     "score": -4.554550647735596
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 2,
+     "text": "To address this potential unsafe condition, Airbus issued the inspection SB, providing instructions to \ninspect the affected parts, and EASA issued AD 2021-0183 to require repetitive general visual \ninspections (GVI) of each affected part and, depending on findings, accomplishment of applicable \ncorrective action(s).  \n \nAfter that AD was issued, it was determined that, following accomplishment of a certain repair, \nsubsequent inspection of the repaired area could be deferred beyond the established inspection \ninterval.",
+     "score": -5.218381881713867
+    },
+    {
+     "source_file": "easa_ad_a320.pdf",
+     "page": 4,
+     "text": "Thereafter, inspect that panel and/or retainer block at intervals not exceeding 6 months, as \nrequired by paragraph (1) of this AD. \n \nTerminating Action:  \n(6) Modification of an affected part on an aeroplane, accomplished in accordance with the \ninstructions of the modification SB, constitutes terminating action for the initial and repetitive \ninspections as required by paragraphs (1) and (5) of this AD, as applicable, for that galley.",
+     "score": -7.091887474060059
+    },
+    {
+     "source_file": "EASA_AD_2026-0161_2.pdf",
+     "page": 2,
+     "text": "The means of inspection is now restricted to \nFluorescent Penetrant Inspection (FPI) for locations “C1” and “C2” of the LPT rear frame, whereas \nEddy Current Inspection (ECI) was also allowed previously as an alternative for on-wing inspection. \nAccomplishment of the inspection instructions of these SBs, as applicable depending on engine \nmodel, has also been identified as mandatory for the continued airworthiness of CFM56-7B \nengines.",
+     "score": -7.712631702423096
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  },
+  {
+   "run_id": "74ef54961947",
+   "created_at": "2026-12-07T20:35:24+00:00",
+   "question": "By when must the MAIC software be upgraded on Group 1 Falcon 7X aeroplanes?",
+   "status": "pending_review",
+   "top_score": 5.426968097686768,
+   "retrieval_ms": 229.72522501368076,
+   "llm_ms": 1291.298097014078,
+   "draft": "The MAIC software must be upgraded **within 12 months after 06 August 2026** (i.e., by 06 August 2027) for Group 1 Falcon 7X aeroplanes[EASA_AD_2026-0145R1_1.pdf p.3].",
+   "flags": [
+    "Not in sources: 6 Aug 2027"
+   ],
+   "passages": [
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For the reason described above, EASA issued AD 2026-0145 retaining, for Falcon 7X aeroplanes, the \nrequirements of EASA AD 2022-0161-E, which was superseded, and requiring to upgrade the MAIC \nsoftware and amendment of the AFM.  \n \nSince that AD was issued, comments have been received about the need for additional work for \naeroplanes on which Dassault SB 7X-650 original issue has been embodied.",
+     "score": 5.426968097686768
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 3,
+     "text": "Proprietary document. Copies are not controlled. Confirm revision status through the EASA-Internet/Intranet. \n \nAn agency of the European Union \nPage 3 of 4 \nModification: \n(3)  For Group 1 aeroplanes: Within 12 months after 06 August 2026 [the effective date of the \noriginal issue of this AD], upgrade the MAIC software in accordance with the instructions of the \nSB.",
+     "score": 4.6644062995910645
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "which superseded EASA \nEmergency AD 2022-0161-E dated 04 August 2022. \n \nATA 27 – Flight Controls – Maintenance and Avionics Interface Computer Software – \nModification \n \n \nManufacturer(s): \nDassault Aviation (Dassault) \n \nApplicability: \nFalcon 7X aeroplanes, serial numbers (s/n) 2 up to 400 inclusive.",
+     "score": -1.255611777305603
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 2,
+     "text": "For Falcon 7X aeroplanes in post-mod M1000 configuration (commercially known as Falcon 8X) a \ncorresponding SB and AFM-CP have been issued and EASA issued AD 2025-0092 accordingly.",
+     "score": -1.9286352396011353
+    },
+    {
+     "source_file": "EASA_AD_2026-0145R1_1.pdf",
+     "page": 1,
+     "text": "Design Approval Holder’s Name: \nDASSAULT AVIATION \nType/Model designation(s): \nFalcon 7X aeroplanes \n \nEffective Date: Revision 01: 18 August 2026 \nOriginal Issue: 06 August 2026 \nTCDS Number(s): EASA.A.155 \nForeign AD: Not applicable \nRevision: This AD revises EASA AD 2026-0145 dated 23 July 2026,",
+     "score": -2.3052210807800293
+    }
+   ],
+   "final_answer": null,
+   "comment": null,
+   "reviewed_at": null
+  }
+ ]
+}

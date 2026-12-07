@@ -10,7 +10,7 @@ after a restart.
 import json
 import re
 import time
-from typing import Optional, TypedDict
+from typing import TypedDict
 
 from langchain_groq import ChatGroq
 from langgraph.graph import END, START, StateGraph
@@ -55,7 +55,7 @@ class ReviewState(TypedDict, total=False):
     retrieval_ms: float
     llm_ms: float
     decision: str  # approved | edited | rejected | refused
-    final_answer: Optional[str]
+    final_answer: str | None
     comment: str
 
 
@@ -163,7 +163,9 @@ def build_graph(retriever, checkpointer, analyst=None, verifier=None):
         decision = review["decision"]
         if decision not in ("approved", "edited", "rejected"):
             raise ValueError(f"unknown decision: {decision}")
-        final = {"approved": state["draft"], "edited": review.get("answer"), "rejected": None}[decision]
+        final = {"approved": state["draft"], "edited": review.get("answer"), "rejected": None}[
+            decision
+        ]
         return {"decision": decision, "final_answer": final, "comment": review.get("comment", "")}
 
     def refuse(state):

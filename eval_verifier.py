@@ -70,7 +70,9 @@ def main():
             skipped["refused"] += 1
             continue
         prompt = ANALYST_PROMPT.format(passages=format_passages(passages), question=q["question"])
-        draft = cached(cache, f"draft:{i}", lambda: analyst.invoke(prompt).content.strip())
+        draft = cached(
+            cache, f"draft:{i}", lambda prompt=prompt: analyst.invoke(prompt).content.strip()
+        )
         draft = normalize(draft.replace("【", "[").replace("】", "]"))
         changed = perturb_answer(draft, " ".join(p["text"] for p in passages))
         if changed is None:
@@ -83,13 +85,15 @@ def main():
             claims_flags = cached(
                 cache,
                 f"verify:{label}:{i}",
-                lambda: llm_claim_flags(verifier, text, passages)[1],
+                lambda text=text, passages=passages: llm_claim_flags(verifier, text, passages)[1],
             )
             row[label] = {"rules": rule_flags(text, passages, q["question"]), "llm": claims_flags}
         rows.append(row)
-        print(f"{len(rows):>2} {edit['kind']:<9} rules {bool(row['changed']['rules'])!s:<5} "
-              f"llm {bool(row['changed']['llm'])!s:<5} | false alarm rules "
-              f"{bool(row['original']['rules'])!s:<5} llm {bool(row['original']['llm'])}")
+        print(
+            f"{len(rows):>2} {edit['kind']:<9} rules {bool(row['changed']['rules'])!s:<5} "
+            f"llm {bool(row['changed']['llm'])!s:<5} | false alarm rules "
+            f"{bool(row['original']['rules'])!s:<5} llm {bool(row['original']['llm'])}"
+        )
 
     n = len(rows)
 
@@ -115,8 +119,15 @@ def main():
     (ROOT / "results" / "verifier.json").write_text(
         json.dumps(results, indent=2, ensure_ascii=False) + "\n"
     )
-    print(json.dumps({k: results[k] for k in ("pairs", "skipped", "detection",
-                                               "false_alarm_on_correct_drafts")}, indent=2))
+    print(
+        json.dumps(
+            {
+                k: results[k]
+                for k in ("pairs", "skipped", "detection", "false_alarm_on_correct_drafts")
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ import sqlite3
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
@@ -36,7 +36,7 @@ class Question(BaseModel):
 
 class Review(BaseModel):
     decision: Literal["approved", "edited", "rejected"]
-    answer: Optional[str] = None
+    answer: str | None = None
     comment: str = ""
 
 
@@ -73,7 +73,7 @@ def create_app(retriever=None, analyst=None, verifier=None, data_dir=DATA_DIR):
         run_id = uuid.uuid4().hex[:12]
         config = {"configurable": {"thread_id": run_id}}
         result = state["graph"].invoke({"question": body.question.strip()}, config)
-        status = state["store"].record_run(run_id, body.question.strip(), result)
+        state["store"].record_run(run_id, body.question.strip(), result)
         return state["store"].get(run_id)
 
     @app.get("/reviews")
