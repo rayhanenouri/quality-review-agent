@@ -1,0 +1,20 @@
+{
+  "dense": {
+    "hit@5": 0.775,
+    "hit@5_count": "31/40",
+    "mrr": 0.617,
+    "median_ms": 12.6
+  },
+  "hybrid": {
+    "hit@5": 0.875,
+    "hit@5_count": "35/40",
+    "mrr": 0.703,
+    "median_ms": 16.2
+  },
+  "hybrid + rerank": {
+    "hit@5": 0.9,
+    "hit@5_count": "36/40",
+    "mrr": 0.76,
+    "median_ms": 328.5
+  }
+}
