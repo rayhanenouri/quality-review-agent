@@ -5,3 +5,7 @@ data/qdrant/
 data/storage/
 data/runs.db
 .pytest_cache/
+data/checkpoints.db
+data/feedback_cases.jsonl
+data/*.db-shm
+data/*.db-wal
