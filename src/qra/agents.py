@@ -106,7 +106,8 @@ def build_graph(retriever, checkpointer, analyst=None, verifier=None):
         prompt = ANALYST_PROMPT.format(
             passages=format_passages(state["passages"]), question=state["question"]
         )
-        draft = analyst.invoke(prompt).content.strip()
+        # gpt-oss sometimes writes citations as 【file p.N】, the verifier and the UI expect [file p.N]
+        draft = analyst.invoke(prompt).content.strip().replace("【", "[").replace("】", "]")
         return {"draft": draft, "llm_ms": (time.perf_counter() - start) * 1000}
 
     def verifier_agent(state):

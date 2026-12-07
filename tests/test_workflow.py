@@ -122,6 +122,11 @@ def test_flags_are_shown_and_the_correction_is_saved_as_eval_case(make_client, t
     assert case["expert_answer"] == fixed and case["rejected_answer"] == WRONG
 
 
+def test_fullwidth_citation_brackets_are_normalized(make_client):
+    run = ask(make_client(draft="Issued 5 February 2024 【easa_ad_a320.pdf p.1】."))
+    assert run["draft"].endswith("[easa_ad_a320.pdf p.1].") and run["flags"] == []
+
+
 def test_unreadable_verifier_output_is_flagged_not_hidden(make_client):
     client = make_client(verdict="sorry, I cannot do that")
     assert "Verifier output could not be read, check the claims manually" in ask(client)["flags"]
