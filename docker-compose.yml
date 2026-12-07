@@ -10,7 +10,7 @@ services:
     environment:
       QDRANT_URL: http://qdrant:6333
     ports: ["8010:8010"]
-    volumes: [app-data:/app/data]
+    volumes: [app-data:/app/data, ./frontend:/app/frontend:ro]
     depends_on: [qdrant]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8010/health')"]

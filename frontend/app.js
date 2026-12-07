@@ -141,7 +141,9 @@ function citedPages(run) {
 
 // ---------- review view ----------
 
-async function loadQueue(keepSelection = true) {
+// refreshDetail=false is used by the 5 s auto-refresh: it must never wipe a comment or edit in progress
+async function loadQueue(keepSelection = true, refreshDetail = true) {
+  const before = state.runs.find((r) => r.run_id === state.selected);
   state.runs = await api.runs(state.filter);
   const pending = state.filter === "pending_review" ? state.runs : await api.runs("pending_review");
   $("#pending-count").textContent = pending.length || "";
@@ -149,7 +151,8 @@ async function loadQueue(keepSelection = true) {
     state.selected = state.runs[0]?.run_id ?? null;
   }
   renderQueue();
-  renderDetail();
+  const after = state.runs.find((r) => r.run_id === state.selected);
+  if (refreshDetail || !before || !after || before.status !== after.status) renderDetail();
 }
 
 function renderQueue() {
@@ -446,10 +449,9 @@ async function init() {
   show(location.hash.slice(1) || "review");
   // live refresh, paused while the engineer is typing
   setInterval(() => {
-    const typing = ["TEXTAREA", "INPUT"].includes(document.activeElement?.tagName);
-    if (DEMO || typing || state.busy) return;
+    if (DEMO || state.busy) return;
     if (state.view === "monitoring") loadMonitoring();
-    if (state.view === "review") loadQueue(true);
+    if (state.view === "review") loadQueue(true, false);
   }, 5000);
 }
 
