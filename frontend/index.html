@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quality Review Agent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <div class="brand-name">Quality Review Agent</div>
+        <div class="brand-sub">EASA airworthiness directives · engineer-validated AI answers</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-view="review" role="tab">Review queue <span class="count" id="pending-count"></span></button>
+      <button class="tab" data-view="ask" role="tab">Ask</button>
+      <button class="tab" data-view="monitoring" role="tab">Monitoring</button>
+    </nav>
+    <div class="conn" id="conn"></div>
+  </header>
+
+  <div class="demo-banner" id="demo-banner" hidden>
+    Recorded demo: these are real runs of the agents, replayed in your browser. Decisions you make here are not saved.
+    Run it live with <code>docker compose up</code>.
+  </div>
+
+  <main>
+    <section id="view-review" class="view">
+      <aside class="queue">
+        <div class="queue-head">
+          <div class="segmented" role="group" aria-label="Filter">
+            <button data-filter="pending_review" class="active">Pending</button>
+            <button data-filter="all">All runs</button>
+          </div>
+        </div>
+        <ul id="queue-list" class="queue-list"></ul>
+      </aside>
+      <article id="detail" class="detail"></article>
+    </section>
+
+    <section id="view-ask" class="view narrow">
+      <h1>Ask the agents</h1>
+      <p class="muted">The retriever searches 5 EASA documents, the analyst drafts a cited answer, the verifier
+        checks it, and the draft waits in the review queue for an engineer.</p>
+      <form id="ask-form" class="ask-form">
+        <input id="ask-input" maxlength="500" autocomplete="off"
+               placeholder="e.g. By when must the AMP be revised under AD 2026-0161?">
+        <button type="submit" class="btn primary" id="ask-btn">Run agents</button>
+      </form>
+      <div id="ask-examples" class="examples"></div>
+      <ol class="pipeline" id="pipeline">
+        <li data-step="retrieve">Retriever<span>LlamaIndex + Qdrant, hybrid search, rerank</span></li>
+        <li data-step="analyst">Analyst<span>gpt-oss-120b drafts a cited answer</span></li>
+        <li data-step="verifier">Verifier<span>rule check + gpt-oss-20b claim check</span></li>
+        <li data-step="review">Engineer review<span>waiting in the queue</span></li>
+      </ol>
+      <div id="ask-result"></div>
+    </section>
+
+    <section id="view-monitoring" class="view">
+      <div class="tiles" id="tiles"></div>
+      <div class="charts">
+        <figure class="card">
+          <figcaption><h2>Outcome of each question</h2><span class="muted">runs per decision</span></figcaption>
+          <div id="chart-decisions"></div>
+        </figure>
+        <figure class="card">
+          <figcaption><h2>Time per question</h2><span class="muted">retrieval + LLM calls, seconds, oldest to newest</span></figcaption>
+          <div id="chart-latency" class="line-chart"></div>
+        </figure>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Audit log</h2><span class="muted">every run, newest first</span></div>
+        <div class="table-wrap"><table id="audit"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

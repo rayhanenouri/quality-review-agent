@@ -15,6 +15,8 @@ from typing import Literal, Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 from pydantic import BaseModel, Field
@@ -25,6 +27,7 @@ from src.qra.store import RunStore
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 DATA_DIR = Path(os.getenv("DATA_DIR", ROOT / "data"))
+FRONTEND_DIR = ROOT / "frontend"
 
 
 class Question(BaseModel):
@@ -57,6 +60,10 @@ def create_app(retriever=None, analyst=None, verifier=None, data_dir=DATA_DIR):
 
     app = FastAPI(title="Quality Review Agent", lifespan=lifespan)
 
+    @app.get("/", include_in_schema=False)
+    def home():
+        return RedirectResponse("/ui/")
+
     @app.get("/health")
     def health():
         return {"status": "ok"}
@@ -67,7 +74,7 @@ def create_app(retriever=None, analyst=None, verifier=None, data_dir=DATA_DIR):
         config = {"configurable": {"thread_id": run_id}}
         result = state["graph"].invoke({"question": body.question.strip()}, config)
         status = state["store"].record_run(run_id, body.question.strip(), result)
-        return {"run_id": run_id, "status": status, **public(state["store"].get(run_id))}
+        return state["store"].get(run_id)
 
     @app.get("/reviews")
     def reviews(status: str = "pending_review"):
@@ -92,18 +99,15 @@ def create_app(retriever=None, analyst=None, verifier=None, data_dir=DATA_DIR):
         config = {"configurable": {"thread_id": run_id}}
         result = state["graph"].invoke(Command(resume=body.model_dump()), config)
         state["store"].record_review(run_id, result)
-        return public(state["store"].get(run_id))
+        return state["store"].get(run_id)
 
     @app.get("/metrics")
     def metrics():
         return state["store"].metrics()
 
+    if FRONTEND_DIR.exists():
+        app.mount("/ui", StaticFiles(directory=FRONTEND_DIR, html=True), name="ui")
     return app
-
-
-def public(run):
-    keys = ("run_id", "status", "question", "draft", "flags", "sources", "final_answer", "comment")
-    return {k: run.get(k) for k in keys}
 
 
 app = create_app()

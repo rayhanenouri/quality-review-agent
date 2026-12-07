@@ -156,6 +156,17 @@ def test_unreadable_verifier_output_is_flagged_not_hidden(make_client):
     assert "Verifier output could not be read, check the claims manually" in ask(client)["flags"]
 
 
+def test_parallel_requests_share_the_database_safely(make_client):
+    # the monitoring page loads metrics and the run list at the same time
+    from concurrent.futures import ThreadPoolExecutor
+
+    client = make_client()
+    ask(client)
+    with ThreadPoolExecutor(8) as pool:
+        codes = list(pool.map(lambda i: client.get("/metrics" if i % 2 else "/reviews?status=all").status_code, range(80)))
+    assert set(codes) == {200}
+
+
 # R5: monitoring numbers come from the audit log
 def test_metrics(make_client):
     client = make_client()

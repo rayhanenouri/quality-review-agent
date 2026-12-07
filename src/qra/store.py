@@ -7,6 +7,7 @@ evaluation cases, so expert feedback grows the test set.
 
 import json
 import sqlite3
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import median
@@ -28,7 +29,8 @@ CREATE TABLE IF NOT EXISTS runs (
     flags TEXT,                    -- JSON list
     final_answer TEXT,
     comment TEXT,
-    reviewed_at TEXT
+    reviewed_at TEXT,
+    passages TEXT                  -- JSON list of {source_file, page, text, score}
 )"""
 
 
@@ -36,27 +38,45 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def locked(method):
+    def wrapper(self, *args, **kwargs):
+        with self.lock:
+            return method(self, *args, **kwargs)
+
+    wrapper.__name__ = method.__name__
+    wrapper.__doc__ = method.__doc__
+    return wrapper
+
+
 class RunStore:
     def __init__(self, path):
+        # FastAPI runs sync endpoints in a thread pool: one lock serializes access to the connection
+        self.lock = threading.RLock()
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.execute(SCHEMA)
+        columns = {row[1] for row in self.db.execute("PRAGMA table_info(runs)")}
+        if "passages" not in columns:  # databases created before the column existed
+            self.db.execute("ALTER TABLE runs ADD COLUMN passages TEXT")
 
+    @locked
     def record_run(self, run_id, question, state):
         status = "refused" if state.get("decision") == "refused" else "pending_review"
         self.db.execute(
             "INSERT INTO runs (run_id, created_at, question, status, top_score, retrieval_ms, llm_ms,"
-            " sources, draft, flags) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            " sources, draft, flags, passages) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
             (
                 run_id, now(), question, status, state.get("top_score"),
                 state.get("retrieval_ms"), state.get("llm_ms"),
                 json.dumps([f"{p['source_file']} p.{p['page']}" for p in state.get("passages", [])]),
                 state.get("draft"), json.dumps(state.get("flags", [])),
+                json.dumps(state.get("passages", []), ensure_ascii=False),
             ),
         )
         self.db.commit()
         return status
 
+    @locked
     def record_review(self, run_id, state):
         self.db.execute(
             "UPDATE runs SET status=?, final_answer=?, comment=?, reviewed_at=? WHERE run_id=?",
@@ -81,6 +101,7 @@ class RunStore:
         with open(path or FEEDBACK_FILE, "a") as f:
             f.write(json.dumps(case, ensure_ascii=False) + "\n")
 
+    @locked
     def get(self, run_id):
         row = self.db.execute("SELECT * FROM runs WHERE run_id=?", (run_id,)).fetchone()
         if row is None:
@@ -88,8 +109,10 @@ class RunStore:
         run = dict(row)
         run["sources"] = json.loads(run["sources"] or "[]")
         run["flags"] = json.loads(run["flags"] or "[]")
+        run["passages"] = json.loads(run["passages"] or "[]")
         return run
 
+    @locked
     def list(self, status=None, limit=100):
         query, args = "SELECT run_id FROM runs", ()
         if status:
@@ -97,6 +120,7 @@ class RunStore:
         rows = self.db.execute(query + " ORDER BY created_at DESC LIMIT ?", (*args, limit))
         return [self.get(r["run_id"]) for r in rows.fetchall()]
 
+    @locked
     def metrics(self):
         runs = self.list(limit=10_000)
         reviewed = [r for r in runs if r["status"] in ("approved", "edited", "rejected")]

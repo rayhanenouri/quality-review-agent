@@ -17,14 +17,6 @@ services:
       interval: 10s
       start_period: 120s
 
-  review-app:
-    build: .
-    command: ["streamlit", "run", "app/review_app.py", "--server.port", "8502", "--server.address", "0.0.0.0"]
-    environment:
-      API_URL: http://api:8010
-    ports: ["8502:8502"]
-    depends_on: [api]
-
   n8n:
     image: n8nio/n8n:1.110.1
     ports: ["5678:5678"]
