@@ -1,0 +1,40 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    ports: ["6333:6333"]
+    volumes: [qdrant:/qdrant/storage]
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    ports: ["8010:8010"]
+    volumes: [app-data:/app/data]
+    depends_on: [qdrant]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8010/health')"]
+      interval: 10s
+      start_period: 120s
+
+  review-app:
+    build: .
+    command: ["streamlit", "run", "app/review_app.py", "--server.port", "8502", "--server.address", "0.0.0.0"]
+    environment:
+      API_URL: http://api:8010
+    ports: ["8502:8502"]
+    depends_on: [api]
+
+  n8n:
+    image: n8nio/n8n:1.110.1
+    ports: ["5678:5678"]
+    environment:
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Europe/Berlin
+    volumes: [n8n:/home/node/.n8n]
+    depends_on: [api]
+
+volumes:
+  qdrant:
+  app-data:
+  n8n:

@@ -1,0 +1,10 @@
+.venv
+.env
+data/qdrant
+data/storage
+data/*.db*
+data/feedback_cases.jsonl
+results
+tests
+__pycache__
+.git
